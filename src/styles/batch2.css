@@ -149,7 +149,7 @@
   .page-wnl-competitions .hero-copy h1 { font-size: 44px; line-height: 44px; }
 
   .page-contact .hero-text,
-  .page-contact .hero-copy h1 { width: 350px; font-size: 32px; line-height: 32px; }
+  .page-contact .hero-copy h1 { width: 350px; max-width: 100%; font-size: 32px; line-height: 32px; }
 }
 
 .b2-wrap {

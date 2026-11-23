@@ -131,7 +131,17 @@ const preschoolWhen = "Tuesday mornings from 9:30am-11:30am";
     padding: 0;
     list-style: none;
   }
-  .foot-links li, .hours li { margin: 0 0 6px; }
+  .foot-links li { margin: 0; }
+  .hours li { margin: 0 0 6px; }
+  .foot-links a,
+  a[href^="tel:"],
+  a[href^="mailto:"] {
+    display: inline-block;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding-block: 14px;
+    line-height: 20px;
+  }
   .hours li { white-space: nowrap; }
   .preschool { white-space: normal; }
   .pre-when { white-space: nowrap; }
