@@ -6,7 +6,7 @@ interface Props {
   current: string;
 }
 const { current } = Astro.props;
-const logo = await logoImage("media/2023-03-SpringField-Warrior-Logo.webp", 168);
+const logo = await logoImage("media/2023-03-SpringField-Warrior-Logo.webp", 259);
 
 const linkProps = (item: { path: string; external?: boolean }) =>
   item.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
@@ -170,7 +170,7 @@ const linkProps = (item: { path: string; external?: boolean }) =>
     min-height: 72px;
   }
   .logo-link { display: flex; flex: 0 0 auto; line-height: 0; }
-  .logo-link img { width: 132px; height: auto; max-width: 100%; }
+  .logo-link img { width: 203px; height: auto; max-width: 100%; }
   .nav-phone {
     display: flex;
     align-items: center;
@@ -254,7 +254,7 @@ const linkProps = (item: { path: string; external?: boolean }) =>
       padding: 0;
       background: transparent;
     }
-    .logo-link img { width: 128px; }
+    .logo-link img { width: 203px; }
     .nav-links a.menu-only { display: none; }
     .nav-links a {
       min-height: 48px;

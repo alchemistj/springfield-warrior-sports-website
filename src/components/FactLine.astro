@@ -1,9 +1,12 @@
 ---
+import FactIcon from "./batch2/FactIcon.astro";
+
 interface Props {
   text: string;
   tall?: boolean;
+  icon?: "arrow" | "clock";
 }
-const { text, tall = false } = Astro.props;
+const { text, tall = false, icon = "arrow" } = Astro.props;
 const rangeRe = /(\d{1,2}(?::\d{2})?(?:am|pm)?)\s*[-–]\s*(\d{1,2}(?::\d{2})?(?:am|pm)?)/gi;
 const bits: { range: boolean; text: string }[] = [];
 let last = 0;
@@ -17,7 +20,7 @@ if (last < text.length || bits.length === 0) bits.push({ range: false, text: tex
 ---
 
 <p class="fact">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /></svg>
+  <FactIcon name={icon} />
   <span class:list={[{ tall }]}>
     {bits.map((bit) => bit.range ? <span class="range">{bit.text}</span> : bit.text)}
   </span>
@@ -32,11 +35,11 @@ if (last < text.length || bits.length === 0) bits.push({ range: false, text: tex
     max-width: 100%;
     margin: 0 0 8px;
   }
-  .fact svg {
-    flex: 0 0 15px;
-    width: 15px;
-    height: 15px;
-    margin-top: 3px;
+  .fact :global(svg) {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin-top: 5px;
     fill: #d6352f;
   }
   .fact span {

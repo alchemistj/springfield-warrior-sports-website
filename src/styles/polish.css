@@ -498,15 +498,24 @@ a[href^="tel:"] { white-space: nowrap; }
 /* Home programs strip stays short on a phone. */
 @media (max-width: 799px) {
   .bullet-stack {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
     justify-items: center;
-    align-items: center;
-    gap: 4px 12px !important;
-    padding: 10px 12px !important;
+    gap: 0 !important;
+    padding: 8px 16px !important;
+  }
+  .bullet-stack p {
+    justify-content: center !important;
+    min-height: 44px;
   }
   .bullet-stack a,
-  .bullet-stack span { line-height: 1.3 !important; }
+  .bullet-stack span {
+    display: inline-flex !important;
+    align-items: center !important;
+    line-height: 1 !important;
+    min-height: 44px !important;
+  }
 }
 
 /* Birthday flyer crops to the text column. H2s share the heavy style. Policy is body copy. */
@@ -585,6 +594,13 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
   text-decoration: underline !important;
   text-underline-offset: 2px;
 }
+.bullet-line a,
+.bullet-stack a {
+  color: #fff !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+}
+.bullet-line .dot { color: #d6352f !important; }
 .bd-book a,
 .bd-close a:not(.btn),
 .b3-band a:not(.b3-btn):not(.btn),
@@ -698,12 +714,14 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
   .b4-shot.desk {
     grid-column: 1;
     grid-row: 1 / span 3;
+    align-self: start;
     float: none;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
     margin: 0;
     object-fit: cover;
-    object-position: center 18%;
+    object-position: center top;
   }
   .b4-person h2 { grid-column: 2; grid-row: 1; margin-top: 0; }
   .b4-person h3 { grid-column: 2; grid-row: 2; }
@@ -946,10 +964,14 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
 }
 @media (min-width: 800px) {
   .page-meet-the-team .b4-person .b4-shot.desk {
-    height: 100% !important;
-    min-height: 100% !important;
+    align-self: start !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 4 / 5 !important;
     object-fit: cover !important;
-    object-position: center 12% !important;
+    object-position: center top !important;
   }
 }
 
@@ -1114,3 +1136,38 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
 }
 .page-laser-tag .lt-party .b3-facts svg path,
 .page-laser-tag .lt-cost svg path { display: none; }
+
+/* Partnership pairs keep the landscape shape of the other photo pairs. */
+@media (min-width: 800px) {
+  .page-about .row.brothers > img,
+  .page-about .row.cleanup > img,
+  .page-about .row.text-left > img,
+  .page-about .row.photo-left:not(.mist) > img {
+    align-self: start !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+}
+
+/* Kids photo pairs fill the column below the desktop float. */
+@media (max-width: 1023px) {
+  .page-kids-classes .row > img,
+  .page-kids-classes img.face {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    align-self: stretch !important;
+  }
+}
