@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import FactIcon from "./batch2/FactIcon.astro";
 import { media } from "../lib/media";
 import ReviewBand from "./ReviewBand.astro";
 
@@ -143,7 +144,7 @@ const lee = {
           const when = split === -1 ? "" : line.slice(split + 1);
           return (
             <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 5h-2v6l5 3 1-1.7-4-2.3z" /></svg>
+              <FactIcon name="clock" />
               <span class="slot"><span class="label">{label}</span>{when && <span class="when"> {rangeParts(when).map((bit) => bit.range ? <span class="range">{bit.text}</span> : bit.text)}</span>}</span>
             </li>
           );

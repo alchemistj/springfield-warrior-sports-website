@@ -31,19 +31,20 @@ const linkProps = (item: { path: string; external?: boolean }) =>
       </a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu>
         <span class="sr-only">Menu</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" /></svg>
+        <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" /></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z" /></svg>
       </button>
       <nav id="site-menu" class="nav-links" data-nav aria-label="Primary">
         {
-          utilityNav.map((item) => (
-            <a class="menu-only" href={item.path} {...linkProps(item)}>
+          quickNav.map((item) => (
+            <a href={item.path} aria-current={item.path === current ? "page" : undefined}>
               {item.label}
             </a>
           ))
         }
         {
-          quickNav.map((item) => (
-            <a href={item.path} aria-current={item.path === current ? "page" : undefined}>
+          utilityNav.map((item) => (
+            <a class="menu-only" href={item.path} {...linkProps(item)}>
               {item.label}
             </a>
           ))
@@ -60,15 +61,19 @@ const linkProps = (item: { path: string; external?: boolean }) =>
   if (header && button) {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (motion) header.classList.add("no-motion");
-    button.addEventListener("click", () => {
-      const open = header.classList.toggle("is-open");
+    const label = button.querySelector(".sr-only");
+    const setOpen = (open: boolean) => {
+      header.classList.toggle("is-open", open);
       button.setAttribute("aria-expanded", open ? "true" : "false");
+      if (label) label.textContent = open ? "Close" : "Menu";
       if (open) header.classList.remove("is-hidden");
+    };
+    button.addEventListener("click", () => {
+      setOpen(!header.classList.contains("is-open"));
     });
     header.querySelectorAll("nav a").forEach((link) => {
       link.addEventListener("click", () => {
-        header.classList.remove("is-open");
-        button.setAttribute("aria-expanded", "false");
+        setOpen(false);
       });
     });
     let last = window.scrollY;
@@ -198,6 +203,9 @@ const linkProps = (item: { path: string; external?: boolean }) =>
     color: #fff;
   }
   .menu-btn svg { width: 22px; height: 22px; fill: #fff; }
+  .menu-btn .icon-close { display: none; }
+  .site-header.is-open .menu-btn .icon-menu { display: none; }
+  .site-header.is-open .menu-btn .icon-close { display: block; }
   .nav-links {
     display: none;
     position: absolute;
@@ -211,6 +219,17 @@ const linkProps = (item: { path: string; external?: boolean }) =>
     background: #285276;
   }
   .site-header.is-open .nav-links { display: flex; }
+  @media (max-width: 1023px) {
+    .site-header.is-open .nav-links {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 24px 24px;
+    }
+  }
   .nav-links a {
     display: flex;
     align-items: center;

@@ -170,8 +170,18 @@ button.btn,
     margin-top: 24px !important;
   }
   .page-contact .contact-map .map-frame {
-    height: 320px !important;
-    min-height: 280px;
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .page-contact .contact-map iframe {
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+  .page-contact .map-art {
+    object-fit: cover !important;
+    object-position: center center !important;
   }
   .page-contact .map-art {
     display: block !important;
@@ -285,6 +295,11 @@ a.call,
   background-color: transparent !important;
   color: #285276 !important;
   box-shadow: inset 0 0 0 2px #285276 !important;
+}
+.fit-conf .b3-btn.navy {
+  background-color: #d6352f !important;
+  color: #fff !important;
+  box-shadow: none !important;
 }
 .bd-close a.btn.btn-secondary,
 .final-cta a.call,
@@ -552,7 +567,17 @@ a[href^="tel:"] { white-space: nowrap; }
   font-weight: 900 !important;
   font-size: 40px !important;
   line-height: 1.15 !important;
-  text-transform: uppercase !important;
+  text-transform: none !important;
+}
+.page-birthday-parties .bd-split h3,
+.page-birthday-parties .bd-battles h3 {
+  font-size: 24px !important;
+  line-height: 1.25 !important;
+  text-transform: none !important;
+  margin-top: 24px !important;
+}
+.page-birthday-parties .bd-battles h3.bd-kind {
+  margin-top: 28px !important;
 }
 .page-birthday-parties .bd-intro h2,
 .page-birthday-parties .bd-stress-title,
@@ -770,7 +795,17 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
 @media (max-width: 799px) {
   .bd-options { padding-top: 44px; }
 }
-.page-best-gyms-in-springfield .b4-gym:last-of-type { margin-bottom: 0 !important; }
+.page-best-gyms-in-springfield .b4-gym,
+.page-best-gyms-in-springfield .b4-gym:last-of-type {
+  margin-bottom: 72px !important;
+}
+.page-best-gyms-in-springfield .b4-gym img {
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 4 / 3 !important;
+  align-self: start !important;
+  object-fit: cover !important;
+}
 
 /* Round 4. These follow every earlier sheet, including the folded batch-c rules. */
 
@@ -856,7 +891,7 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
     grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr) !important;
   }
   .page-birthday-parties .bd-pizza h3 {
-    font-size: 30px !important;
+    font-size: 24px !important;
     line-height: 1.15 !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -1124,18 +1159,17 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
   line-height: 1.2;
 }
 .page-wnl-competitions .lead-form .sub { margin-top: 2px !important; line-height: 1.15; }
-.page-laser-tag .lt-party .b3-facts svg,
-.page-laser-tag .lt-cost svg {
-  width: 8px !important;
-  height: 8px !important;
-  max-height: 8px !important;
-  flex: 0 0 8px !important;
-  margin-top: 9px !important;
-  border-radius: 50%;
-  background: #d6352f;
+.fact svg,
+.b2-fact svg,
+.b3-facts svg,
+.hs-facts svg,
+.b4-hl svg,
+.hours svg,
+.icon-list svg {
+  fill: #d6352f !important;
+  background: none !important;
+  border-radius: 0 !important;
 }
-.page-laser-tag .lt-party .b3-facts svg path,
-.page-laser-tag .lt-cost svg path { display: none; }
 
 /* Partnership pairs keep the landscape shape of the other photo pairs. */
 @media (min-width: 800px) {
@@ -1170,4 +1204,122 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
     margin-right: 0 !important;
     align-self: stretch !important;
   }
+}
+
+/* Kids "Don't Forget" cards: the photo sits above the words, and beside them on a wide screen. */
+.page-kids-classes .camp-card {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  height: auto !important;
+  background-size: 0 0 !important;
+}
+.page-kids-classes .camp-card::before {
+  content: "";
+  display: block;
+  height: 220px;
+  background-image: inherit;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center 28%;
+}
+.page-kids-classes .camp-panel {
+  margin: 0 !important;
+  flex: 1 1 auto;
+  background: #fff;
+}
+@media (min-width: 800px) {
+  .page-kids-classes .camp-card {
+    flex-direction: row !important;
+    align-items: stretch;
+  }
+  .page-kids-classes .camp-card::before {
+    flex: 0 0 42%;
+    width: 42%;
+    height: auto;
+    min-height: 260px;
+  }
+}
+@media (max-width: 799px) {
+  .page-kids-classes .camp-blurb p + p { margin-top: 16px !important; }
+}
+
+/* Competitions and WNL notify forms match the camp form. The banner is a 16:9 crop. */
+.page-competitions .comp-intro .lead-form,
+.page-wnl-competitions .comp-intro .lead-form,
+.page-competitions .lead-form .label,
+.page-competitions .lead-form legend,
+.page-competitions .lead-form label,
+.page-wnl-competitions .lead-form .label,
+.page-wnl-competitions .lead-form legend,
+.page-wnl-competitions .lead-form label,
+.page-competitions .form-note,
+.page-wnl-competitions .form-note {
+  text-align: left !important;
+}
+.page-competitions .lead-form > .btn,
+.page-wnl-competitions .lead-form > .btn {
+  justify-self: start !important;
+  margin-inline: 0 !important;
+}
+.page-competitions .lead-form input:not([type="checkbox"]):not([type="radio"]),
+.page-wnl-competitions .lead-form input:not([type="checkbox"]):not([type="radio"]),
+.page-competitions .lead-form textarea,
+.page-wnl-competitions .lead-form textarea {
+  box-sizing: border-box;
+  height: 52px !important;
+  border: 1px solid rgb(104, 110, 119) !important;
+  padding: 0 14px !important;
+  font-size: 14px !important;
+}
+.comp-banner,
+.comp-banner-soon {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
+/* Fitness prices need a gap between the two columns. */
+@media (min-width: 1024px) {
+  .fit-grid {
+    column-gap: 32px !important;
+    row-gap: 12px !important;
+  }
+}
+
+/* One body face. Headings keep Heebo through their own rules. */
+p,
+li,
+dd,
+figcaption,
+label,
+legend,
+.b2-fact-text,
+.fact span,
+.as-text,
+input,
+textarea,
+select {
+  font-family: var(--font-body) !important;
+}
+.hours svg,
+.icon-list svg,
+.b4-hl svg,
+.hs-facts svg,
+.b3-facts svg,
+.b2-fact svg {
+  width: 18px;
+  height: 18px;
+  max-height: 18px;
+  flex: 0 0 18px;
+}
+.fit-grid svg {
+  width: 22px;
+  height: 22px;
+  max-height: 22px;
+  flex: 0 0 22px;
+  margin: 2px 12px 0 0;
 }

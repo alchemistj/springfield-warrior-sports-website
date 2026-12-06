@@ -638,9 +638,9 @@ body { position: relative; }
 .prose {
   margin: 0 0 14px;
   color: var(--color-ws-text);
-  font-family: var(--font-thin);
+  font-family: var(--font-body);
   font-size: 16px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
 }
 .section.ink p,

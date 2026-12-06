@@ -71,7 +71,14 @@ const shot = (file: string) => media(file).src;
           fetchpriority={index === 0 ? "high" : "auto"}
         />
         <h2>{coach.name}</h2>
-        <h3>{coach.role}</h3>
+        <h3>
+          {coach.role.split(" | ").map((part, index) => (
+            <>
+              {index > 0 && " | "}
+              <span class="role">{part}</span>
+            </>
+          ))}
+        </h3>
         <div class="bio">
           {coach.paras.map((para) => {
             const mark = "American Ninja Warrior";
