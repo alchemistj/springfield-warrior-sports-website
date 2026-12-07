@@ -1565,10 +1565,12 @@ body.page-nerf-wars main p a.b3-link {
 }
 .b4-hl,
 .b4-hl li { font-size: 18px !important; }
-.b4-hl li,
-.b4-hl span { line-height: 25.2px !important; }
-.b4-hl span { font-size: 16px !important; }
-.b4-hl .strong { font-weight: 300 !important; }
+.b4-hl li { line-height: 25.2px !important; }
+.b4-hl span {
+  font-size: 16px !important;
+  font-weight: 300 !important;
+  line-height: 25.6px !important;
+}
 .b4-addr span { font-weight: 300 !important; }
 .b4-hl-label { font-weight: 400 !important; }
 .page-kids-classes h3.h20 {
