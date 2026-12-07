@@ -1373,11 +1373,15 @@ main a[href^="tel:"],
 .hours .label { font-weight: 700 !important; }
 .hours .when { font-weight: 400 !important; }
 .fit-grid,
-.fit-grid li,
-.fit-grid span {
+.fit-grid li {
   font-family: var(--font-body) !important;
 }
+.fit-grid li {
+  font-size: 18px !important;
+  font-weight: 400 !important;
+}
 .fit-grid li span {
+  font-family: var(--font-thin) !important;
   font-size: 22px !important;
   font-weight: 300 !important;
 }
@@ -1525,6 +1529,7 @@ body.page-nerf-wars main p a.b3-link {
 .review-label,
 .review-by,
 .camp-price,
+.page-summer-camps-in-springfield-mo .camp-intro p:first-child,
 .page-summer-camps-in-springfield-mo .camp-intro p:last-child {
   font-family: var(--font-body) !important;
 }
@@ -1537,23 +1542,33 @@ body.page-nerf-wars main p a.b3-link {
 }
 .page-laser-tag .b3-facts,
 .page-laser-tag .b3-facts li,
-.page-laser-tag .b3-facts span,
 .page-nerf-wars .b3-facts,
-.page-nerf-wars .b3-facts li,
-.page-nerf-wars .b3-facts span {
+.page-nerf-wars .b3-facts li {
   font-family: var(--font-body) !important;
   font-size: 18px !important;
 }
+.page-laser-tag .b3-facts span,
+.page-nerf-wars .b3-facts span {
+  font-family: var(--font-thin) !important;
+  font-size: 16px !important;
+}
 .page-nerf-wars .b3-facts .rest { font-weight: 400 !important; }
 .page-homeschool-sports-and-classes-springfield-mo .hs-facts,
-.page-homeschool-sports-and-classes-springfield-mo .hs-facts li,
-.page-homeschool-sports-and-classes-springfield-mo .hs-facts span {
+.page-homeschool-sports-and-classes-springfield-mo .hs-facts li {
   font-family: var(--font-body) !important;
-  line-height: 41.4px !important;
+}
+.page-homeschool-sports-and-classes-springfield-mo .hs-facts span {
+  font-family: var(--font-thin) !important;
+}
+.page-homeschool-sports-and-classes-springfield-mo .hs-facts li {
+  line-height: 25.2px !important;
 }
 .b4-hl,
+.b4-hl li { font-size: 18px !important; }
 .b4-hl li,
-.b4-hl span { font-size: 18px !important; }
+.b4-hl span { line-height: 25.2px !important; }
+.b4-hl span { font-size: 16px !important; }
+.b4-hl .strong { font-weight: 300 !important; }
 .b4-addr span { font-weight: 300 !important; }
 .b4-hl-label { font-weight: 400 !important; }
 .page-kids-classes h3.h20 {
@@ -1562,10 +1577,8 @@ body.page-nerf-wars main p a.b3-link {
 }
 .page-birthday-parties h2.bd-more { font-weight: 300 !important; }
 .page-birthday-parties h3.bd-sub { font-weight: 900 !important; }
-.page-homeschool-sports-and-classes-springfield-mo h3.light,
-.page-homeschool-sports-and-classes-springfield-mo h3.light .range {
-  font-weight: 800 !important;
-}
+.page-homeschool-sports-and-classes-springfield-mo h3.light { font-weight: 800 !important; }
+.page-homeschool-sports-and-classes-springfield-mo h3.light .range { font-weight: 400 !important; }
 .page-meet-the-team p.mid,
 .page-personal-training p.quote { font-weight: 300 !important; }
 .page-personal-training .lead-form .req { font-size: 12px !important; }
@@ -1615,4 +1628,19 @@ body.page-laser-tag main p a.b3-redlink[href^="tel:"] {
   font-family: var(--font-thin) !important;
   font-weight: 400 !important;
   line-height: 28px !important;
+}
+body.page-laser-tag main p a.b3-redlink:not([href^="tel:"]),
+body.page-kids-classes main p a.blue-link,
+body.page-fitness-classes main p a.b3-navy,
+body.page-birthday-parties main p a[href="/nerf-wars/"],
+body.page-birthday-parties main p a[href="/laser-tag/"] {
+  font-weight: 400 !important;
+  line-height: 28px !important;
+}
+body.page-best-gyms-in-springfield a.b4-visit,
+body.page-meet-the-team .b4-cta a.go {
+  font-family: var(--font-body) !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: 2px !important;
 }
