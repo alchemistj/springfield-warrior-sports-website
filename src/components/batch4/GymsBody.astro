@@ -188,7 +188,7 @@ const ninjaClass = "Adult Ninja Fitness class";
               ))}
             </ul>
           )}
-          <a class="b4-visit" href={gym.href} target={gym.href.startsWith("http") ? "_blank" : undefined} rel={gym.href.startsWith("http") ? "nofollow noopener" : undefined}>Visit Website</a>
+          <a class="b4-visit" href={gym.href} target={gym.href.startsWith("http") ? "_blank" : undefined} rel={gym.href.startsWith("http") ? "nofollow noopener noreferrer" : undefined}>Visit Website</a>
         </div>
         {gym.side === "left" && <img src={src(gym.file)} alt={gym.alt} width={gym.w} height={gym.h} />}
       </article>

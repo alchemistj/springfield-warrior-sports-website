@@ -192,7 +192,7 @@ const lee = {
       <p>If you’re looking for a unique and fun way to get active, you can come in at any time during our open hours and have a great time getting fit!</p>
       <p>$15 per person ages 5+ during open gym hours. Stay as long as you would like.</p>
       <p class="warrior-actions">
-        <a class="btn" href="https://square.link/u/GmmQ7iuL">TRY OPEN GYM FOR $10</a>
+        <a class="btn" href="https://square.link/u/GmmQ7iuL" target="_blank" rel="noopener noreferrer">TRY OPEN GYM FOR $10</a>
         <a class="btn warrior-phone" href={site.phone.tel}>{site.phone.display}</a>
       </p>
     </div>
@@ -209,7 +209,7 @@ const lee = {
         const alt = name === "local" ? "417 Local" : name === "hula" ? "Hulafrog" : "";
         const image = <img loading="lazy" decoding="async" class={name} src={img.src} alt={alt} width={img.width} height={img.height} />;
         return href ? (
-          <a href={href} target="_blank" rel="nofollow noopener">{image}</a>
+          <a href={href} target="_blank" rel="nofollow noopener noreferrer">{image}</a>
         ) : image;
       })
     }
