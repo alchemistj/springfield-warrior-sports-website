@@ -663,7 +663,7 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
 
 /* Laser note matches body copy. The closing line uses the normal H3 weight. */
 .page-laser-tag .night-copy .note { color: rgba(0, 0, 0, 0.7) !important; font-weight: 400; }
-.page-laser-tag .lt-book h3 { font-weight: 900 !important; }
+.page-laser-tag .lt-book h3 { font-weight: 300 !important; }
 
 /* Personal training form heading stays readable on the photo. */
 .page-personal-training .pt-form { position: relative; }
@@ -1337,6 +1337,7 @@ select {
   font-family: var(--font-body) !important;
   font-size: 18px !important;
   font-weight: 400 !important;
+  line-height: 18px !important;
 }
 .lead-form > .btn {
   font-weight: 500 !important;
@@ -1365,17 +1366,24 @@ main a[href^="tel:"],
 .hours li span {
   font-family: var(--font-body) !important;
   font-size: 18px !important;
-  line-height: 28px !important;
 }
+.hours li { line-height: 28px !important; }
+.hours li span { line-height: 22.5px !important; }
 .hours li { margin-bottom: 8px !important; }
 .hours .label { font-weight: 700 !important; }
 .hours .when { font-weight: 400 !important; }
 .fit-grid,
 .fit-grid li,
+.fit-grid span {
+  font-family: var(--font-body) !important;
+}
+.fit-grid li span {
+  font-size: 22px !important;
+  font-weight: 300 !important;
+}
 .fit-grid .navy {
-  font-size: 18px !important;
-  font-weight: 400 !important;
-  line-height: 26px !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
 }
 .site-footer .lab {
   font-family: var(--font-body) !important;
@@ -1385,6 +1393,7 @@ main a[href^="tel:"],
 }
 .site-footer .copy-bar p {
   font-family: var(--font-thin) !important;
+  font-weight: 600 !important;
   letter-spacing: 2px !important;
   line-height: 23.8px !important;
 }
@@ -1460,4 +1469,150 @@ main a[href^="tel:"],
   max-height: 18px;
   flex: 0 0 18px;
   margin: 2px 12px 0 0;
+}
+
+/* Round 4: live type where the round-3 blankets overshot. Words stay as written. */
+.site-footer .foot-links.pages a {
+  font-size: 16px !important;
+  line-height: 24px !important;
+}
+main p a.red:not(.btn),
+main li a.red:not(.btn),
+main p a.b3-link:not(.btn),
+main li a.b3-link:not(.btn),
+main p a.red-link:not(.btn) {
+  font-weight: 400 !important;
+  line-height: 28px !important;
+}
+body.page-about main p.p18 a.red-link {
+  font-weight: 400 !important;
+  line-height: 24px !important;
+}
+@media (min-width: 800px) {
+  body.page-about main p.p18 a.red-link { font-size: 18px !important; }
+}
+body.page-laser-tag main p a.b3-link,
+body.page-nerf-wars main p a.b3-link {
+  font-size: 20px !important;
+  font-weight: 400 !important;
+  line-height: 35px !important;
+}
+.bullet-bar a[href="/birthday-parties/"] { font-weight: 400 !important; }
+.page-kids-classes a.btn {
+  font-family: var(--font-body) !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: 2px !important;
+}
+.page-home .offer-card .btn:not(.warrior-phone),
+.page-home a.btn[href*="square.link"] {
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: 2px !important;
+}
+.final-cta a.call,
+.b4-cta a.cta-phone {
+  font-family: var(--font-body) !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  line-height: 22.4px !important;
+}
+.page-homeschool-sports-and-classes-springfield-mo a.b3-btn,
+.page-personal-training a.b3-btn {
+  font-family: var(--font-heading) !important;
+}
+.review-label,
+.review-by,
+.camp-price,
+.page-summer-camps-in-springfield-mo .camp-intro p:last-child {
+  font-family: var(--font-body) !important;
+}
+.page-summer-camps-in-springfield-mo .review-by { line-height: 31.5px !important; }
+.page-laser-tag .form-note,
+.page-nerf-wars .form-note {
+  font-family: var(--font-body) !important;
+  font-size: 18px !important;
+  line-height: 31.5px !important;
+}
+.page-laser-tag .b3-facts,
+.page-laser-tag .b3-facts li,
+.page-laser-tag .b3-facts span,
+.page-nerf-wars .b3-facts,
+.page-nerf-wars .b3-facts li,
+.page-nerf-wars .b3-facts span {
+  font-family: var(--font-body) !important;
+  font-size: 18px !important;
+}
+.page-nerf-wars .b3-facts .rest { font-weight: 400 !important; }
+.page-homeschool-sports-and-classes-springfield-mo .hs-facts,
+.page-homeschool-sports-and-classes-springfield-mo .hs-facts li,
+.page-homeschool-sports-and-classes-springfield-mo .hs-facts span {
+  font-family: var(--font-body) !important;
+  line-height: 41.4px !important;
+}
+.b4-hl,
+.b4-hl li,
+.b4-hl span { font-size: 18px !important; }
+.b4-addr span { font-weight: 300 !important; }
+.b4-hl-label { font-weight: 400 !important; }
+.page-kids-classes h3.h20 {
+  font-weight: 900 !important;
+  line-height: 20px !important;
+}
+.page-birthday-parties h2.bd-more { font-weight: 300 !important; }
+.page-birthday-parties h3.bd-sub { font-weight: 900 !important; }
+.page-homeschool-sports-and-classes-springfield-mo h3.light,
+.page-homeschool-sports-and-classes-springfield-mo h3.light .range {
+  font-weight: 800 !important;
+}
+.page-meet-the-team p.mid,
+.page-personal-training p.quote { font-weight: 300 !important; }
+.page-personal-training .lead-form .req { font-size: 12px !important; }
+.page-wnl-competitions .lead-form .label { line-height: 20.02px !important; }
+.page-personal-training .check-grid label,
+.page-personal-training .check-stack label,
+.page-schedule-birthday-party .check-grid label,
+.page-schedule-birthday-party .check-stack label {
+  font-weight: 400 !important;
+}
+body.page-contact main .b2-fact-text,
+body.page-contact main .b2-fact-text a {
+  font-family: var(--font-thin) !important;
+  font-weight: 400 !important;
+  line-height: 19.2px !important;
+}
+body.page-birthday-parties main p:not(.bd-book-line) a[href="/schedule-birthday-party/"] {
+  line-height: 28px !important;
+}
+body.page-birthday-parties main p.bd-book-line a {
+  font-size: 22px !important;
+  line-height: 35.2px !important;
+}
+body.page-birthday-parties main p.bd-book-line a[href^="tel:"] {
+  font-family: var(--font-thin) !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  line-height: 35.2px !important;
+}
+body.page-competitions main .comp-intro p a:not(.comp-btn) {
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 36.9px !important;
+}
+body.page-summer-camps-in-springfield-mo main p a[href^="tel:"] {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 31.5px !important;
+}
+body.page-wnl-competitions main p.wnl-soon a { font-size: 14px !important; }
+body.page-homeschool-sports-and-classes-springfield-mo main .hs-book p a.plain,
+body.page-nerf-wars main .nf-book p a[href^="tel:"] {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+body.page-laser-tag main p a.b3-redlink[href^="tel:"] {
+  font-family: var(--font-thin) !important;
+  font-weight: 400 !important;
+  line-height: 28px !important;
 }
