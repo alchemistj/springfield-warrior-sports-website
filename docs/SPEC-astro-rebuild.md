@@ -32,6 +32,7 @@ below), then Rule 0.4, then the rest of the SOPs.
 - **"Best Gyms in Springfield" stays** as an article at its current URL.
 - **Mailchimp** is handled inside Central Forms (separate PR in `ff-contact-and-forms-filtering`).
   The site never talks to Mailchimp and holds no Mailchimp key.
+- Dec 7 2026, Josh: headings match live, all caps where live is all caps; Warrior Sports only, exception to Rule 4.
 
 ## 2. Source material in this repo (`source/`)
 
