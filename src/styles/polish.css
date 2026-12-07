@@ -153,10 +153,10 @@ button.btn,
 .bd-stress-title {
   margin: 0 auto 20px !important;
   font-size: 32px !important;
-  line-height: 1.15 !important;
+  line-height: 32px !important;
 }
 @media (min-width: 800px) {
-  .bd-stress-title { font-size: 40px !important; line-height: 1.15 !important; }
+  .bd-stress-title { font-size: 40px !important; line-height: 40px !important; }
 }
 .page-birthday-parties img.flyer { margin-bottom: 24px !important; }
 
@@ -319,6 +319,7 @@ a[href^="tel:"] { white-space: nowrap; }
 .review-by, .t-by, .b2-qn, .q-by, .pt-quotes .by {
   text-transform: none !important;
   letter-spacing: 0;
+  font-weight: 400 !important;
 }
 
 /* Red hero headings stay readable on busy photos. */
@@ -333,21 +334,21 @@ a[href^="tel:"] { white-space: nowrap; }
 /* "Get notified" form headings match the site's red heading style on every page. */
 .event-soon, .b2-form-title {
   font-family: var(--font-heading) !important;
-  font-weight: 800 !important;
+  font-weight: 900 !important;
   color: var(--color-ws-red) !important;
-  font-size: 40px !important;
-  line-height: 1.1 !important;
+  font-size: 50px !important;
+  line-height: 70px !important;
   margin: 0 0 16px !important;
+  text-transform: uppercase !important;
 }
 @media (max-width: 799px) {
-  .event-soon, .b2-form-title { font-size: 32px !important; }
+  .event-soon, .b2-form-title { font-size: 32px !important; line-height: 40px !important; }
 }
 
 /* Links on dark photo bands are white, not red on black. */
 .b3-band a, .b3-band a.b3-redlink { color: #fff !important; text-decoration: underline; }
 
-/* Section headings in the venue pages had 70px line spacing on 50px type. */
-.b3 h2 { line-height: 1.15 !important; }
+/* Section headings keep the line-height written for each one (50px or 70px on the 50px headings). */
 
 /* Empty logo strip left a white band above the final call to action. */
 .wrap.logos:not(:has(img)) { display: none; }
@@ -368,9 +369,17 @@ a[href^="tel:"] { white-space: nowrap; }
 @media (max-width: 799px) {
   .page-home .hero-kicker { letter-spacing: 1px !important; }
   .page-home .hero-sub, .page-home .hero-kicker { width: auto !important; max-width: 100% !important; }
-  /* Partner logos: three per row instead of one tall column. */
-  .partner-row { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px !important; align-items: center; justify-items: center; }
-  .partner-row img { max-width: 100% !important; height: auto !important; max-height: 72px; object-fit: contain; }
+  /* Partner logos keep their own sizes and wrap, instead of a squeezed three-column grid. */
+  .partner-row {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 22px 28px !important;
+  }
+  .partner-row img, .partner-row a { max-width: none !important; max-height: none !important; height: auto !important; flex: 0 0 auto; }
+  .partner-row .local { width: 184px !important; }
+  .partner-row .hula { width: 121px !important; }
 }
 
 /* About: the James River photos no longer touch the bottom of their grey panel. */
@@ -544,7 +553,6 @@ a[href^="tel:"] { white-space: nowrap; }
   align-self: start;
 }
 .page-birthday-parties .bd-hero-title {
-  text-transform: none !important;
   color: #fff;
   font-size: clamp(32px, 4.6vw, 56px);
   line-height: 1.12;
@@ -565,15 +573,22 @@ a[href^="tel:"] { white-space: nowrap; }
 .page-birthday-parties .bd-close h2 {
   font-family: Heebo, "Arial Narrow", sans-serif !important;
   font-weight: 900 !important;
-  font-size: 40px !important;
-  line-height: 1.15 !important;
-  text-transform: none !important;
+}
+.page-birthday-parties .bd-intro h2,
+.page-birthday-parties .bd-close h2 {
+  font-size: 32px !important;
+  line-height: 40px !important;
+  text-transform: uppercase !important;
+}
+@media (min-width: 800px) {
+  .page-birthday-parties .bd-intro h2,
+  .page-birthday-parties .bd-close h2 {
+    font-size: 50px !important;
+    line-height: 50px !important;
+  }
 }
 .page-birthday-parties .bd-split h3,
 .page-birthday-parties .bd-battles h3 {
-  font-size: 24px !important;
-  line-height: 1.25 !important;
-  text-transform: none !important;
   margin-top: 24px !important;
 }
 .page-birthday-parties .bd-battles h3.bd-kind {
@@ -596,7 +611,6 @@ a[href^="tel:"] { white-space: nowrap; }
 .page-birthday-parties .bd-pizza h3 {
   width: auto;
   max-width: 100%;
-  text-transform: none;
   color: #285276;
 }
 .page-birthday-parties .bd-battles h3,
@@ -640,8 +654,7 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
 }
 .page-birthday-parties .atf-photo { object-position: center 30%; }
 
-/* Fitness heading is real title case. Benefit cards are article copy. */
-.page-fitness-classes .fit-kicker { text-transform: none !important; font-weight: 800; }
+/* Fitness benefit cards are article copy. */
 .page-fitness-classes .fit-cards article { border: 0 !important; background: none !important; }
 
 /* Nerf price is body emphasis. Included lines match paragraphs. */
@@ -677,7 +690,7 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
 
 /* Parkour heading stays readable on the photo. Prices sit on their own lines. */
 .page-parkour .hero-scrim { background: rgba(0, 0, 0, 0.5) !important; }
-.page-parkour .pk-hero { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7); text-transform: none !important; }
+.page-parkour .pk-hero { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7); }
 .pk-pause p br { display: block; margin-top: 12px; }
 .pk-benefits p { margin-bottom: 16px; }
 
@@ -891,8 +904,6 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
     grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr) !important;
   }
   .page-birthday-parties .bd-pizza h3 {
-    font-size: 24px !important;
-    line-height: 1.15 !important;
     width: 100% !important;
     max-width: 100% !important;
   }
@@ -919,7 +930,6 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
 
 .page-competitions .event-soon {
   margin-top: 32px !important;
-  font-size: 40px !important;
 }
 .page-competitions .comp-intro .lead-form,
 .page-wnl-competitions .comp-intro .lead-form,
@@ -1290,20 +1300,148 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
   }
 }
 
-/* One body face. Headings keep Heebo through their own rules. */
+/* Body copy is Epilogue. Hours, labels and form fields stay Muli. */
 p,
-li,
 dd,
 figcaption,
-label,
-legend,
 .b2-fact-text,
 .fact span,
 .as-text,
+.b3-facts span {
+  font-family: var(--font-thin) !important;
+}
+.b2-fact-text,
+.fact span,
+.as-text,
+.b3-facts .strong,
+.b3-facts .rest {
+  font-weight: 300 !important;
+}
+label,
+legend,
+.lead-form .label,
+.lead-form label,
 input,
 textarea,
 select {
   font-family: var(--font-body) !important;
+}
+.lead-form .label,
+.lead-form legend,
+.lead-form label {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+.lead-form .sub {
+  font-family: var(--font-body) !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+}
+.lead-form > .btn {
+  font-weight: 500 !important;
+  letter-spacing: 2px !important;
+}
+main p a:not(.btn):not(.b3-btn),
+main li a:not(.btn):not(.b3-btn) {
+  font-size: 16px !important;
+  line-height: 24px !important;
+}
+a.b3-btn {
+  font-family: var(--font-body) !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: 2px !important;
+}
+main a[href^="tel:"],
+.site-footer a[href^="tel:"] {
+  font-family: var(--font-body) !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  line-height: 22.4px !important;
+}
+.hours li,
+.hours li span {
+  font-family: var(--font-body) !important;
+  font-size: 18px !important;
+  line-height: 28px !important;
+}
+.hours li { margin-bottom: 8px !important; }
+.hours .label { font-weight: 700 !important; }
+.hours .when { font-weight: 400 !important; }
+.fit-grid,
+.fit-grid li,
+.fit-grid .navy {
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 26px !important;
+}
+.site-footer .lab {
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+.site-footer .copy-bar p {
+  font-family: var(--font-thin) !important;
+  letter-spacing: 2px !important;
+  line-height: 23.8px !important;
+}
+.home-ready-copy h2 {
+  font-family: Heebo, "Arial Narrow", sans-serif !important;
+  font-weight: 900 !important;
+  text-transform: uppercase !important;
+}
+.home-ready-copy h3:not(.hours-title) {
+  font-family: Heebo, "Arial Narrow", sans-serif !important;
+  font-weight: 300 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+}
+.home-ready-copy h3.hours-title {
+  font-family: var(--font-thin) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+@media (min-width: 800px) {
+  .home-ready-copy h2 { font-size: 50px !important; line-height: 70px !important; }
+  .home-ready-copy h3:not(.hours-title) { font-size: 30px !important; line-height: 42px !important; }
+  .home-ready-copy h3.hours-title { font-size: 30px !important; line-height: 1.2 !important; }
+}
+.home-ready-copy p {
+  font-family: var(--font-thin) !important;
+  font-size: 16px !important;
+  font-weight: 300 !important;
+  line-height: 28px !important;
+}
+.home-ready-copy p.aside { font-weight: 500 !important; }
+@media (min-width: 641px) {
+  .offer-copy h3 {
+    font-size: 30px !important;
+    line-height: 42px !important;
+    text-transform: uppercase !important;
+  }
+}
+.home-ready-photos { height: auto !important; }
+.home-ready-photos img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+@media (min-width: 800px) {
+  .home-ready-grid {
+    grid-template-columns: minmax(0, 0.45fr) minmax(0, 0.55fr) !important;
+    align-items: start !important;
+  }
+  .partner-row { flex-wrap: nowrap !important; justify-content: space-between !important; }
+  .partner-row .local { width: 170px !important; }
+  .partner-row .hula { width: 148px !important; }
+  .partner-row img, .partner-row a { flex-shrink: 0; }
 }
 .hours svg,
 .icon-list svg,
@@ -1317,9 +1455,9 @@ select {
   flex: 0 0 18px;
 }
 .fit-grid svg {
-  width: 22px;
-  height: 22px;
-  max-height: 22px;
-  flex: 0 0 22px;
+  width: 18px;
+  height: 18px;
+  max-height: 18px;
+  flex: 0 0 18px;
   margin: 2px 12px 0 0;
 }

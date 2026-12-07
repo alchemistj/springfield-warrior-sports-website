@@ -108,12 +108,12 @@ const hours = [
   "Preschool hours: Tuesday mornings from 9:30am-11:30am",
 ];
 const logos = [
-  ["media/2023-03-csna-logo.webp", "csna"],
-  ["media/2023-03-hulafrog-mustloved.webp", "hula"],
-  ["media/2023-03-national-ninja-league_03.webp", "ninja"],
-  ["media/2023-03-godfatherpizaa.webp", "pizza"],
-  ["media/2023-03-417local.webp", "local"],
-  ["media/2023-03-frictionLabs.webp", "friction"],
+  ["media/2023-03-csna-logo.webp", "csna", ""],
+  ["media/2023-03-hulafrog-mustloved.webp", "hula", "https://hulafrog.com/springfield-mo"],
+  ["media/2023-03-national-ninja-league_03.webp", "ninja", ""],
+  ["media/2023-03-godfatherpizaa.webp", "pizza", ""],
+  ["media/2023-03-417local.webp", "local", "https://417local.com/"],
+  ["media/2023-03-frictionLabs.webp", "friction", ""],
 ] as const;
 const jennifer = {
   text: "We had our son’s 10th birthday here. All of the kids had a great time. They set up an obstacle course for the kids. They loved the whole experience. The favorite was the curved wall to run up. That was everyone’s challenge for the night. We will be visiting again for sure.",
@@ -204,9 +204,13 @@ const lee = {
 <section class="partner-band" aria-label="Partners">
   <div class="partner-row">
     {
-      logos.map(([file, name]) => {
+      logos.map(([file, name, href]) => {
         const img = media(file);
-        return <img loading="lazy" decoding="async" class={name} src={img.src} alt="" width={img.width} height={img.height} />;
+        const alt = name === "local" ? "417 Local" : name === "hula" ? "Hulafrog" : "";
+        const image = <img loading="lazy" decoding="async" class={name} src={img.src} alt={alt} width={img.width} height={img.height} />;
+        return href ? (
+          <a href={href} target="_blank" rel="nofollow noopener">{image}</a>
+        ) : image;
       })
     }
   </div>
@@ -236,14 +240,17 @@ const lee = {
     font-size: 32px;
     font-weight: 900;
     line-height: 1.1;
+    text-transform: uppercase;
   }
   .home-ready-copy h3 {
     margin: 0 0 12px;
     color: #000;
     font-family: Heebo, "Arial Narrow", sans-serif;
-    font-size: 20px;
-    font-weight: 400;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 1px;
     line-height: 1.3;
+    text-transform: uppercase;
   }
   .home-ready-copy p,
   .warrior-copy p,
@@ -251,17 +258,24 @@ const lee = {
     margin: 0 0 12px;
     font-weight: 400;
   }
+  .home-ready-copy p {
+    font-family: Epilogue, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 28px;
+  }
   .home-ready-copy p.aside {
     margin-bottom: 4px;
     color: rgb(40, 82, 118);
-    font-weight: 600;
+    font-weight: 500;
   }
   .home-ready-copy h3.hours-title {
     margin: 16px 0 10px;
     color: #d6352f;
-    font-family: Heebo, "Arial Narrow", sans-serif;
+    font-family: Epilogue, Arial, sans-serif;
     font-size: 22px;
     font-weight: 800;
+    letter-spacing: 0;
     line-height: 1.15;
     text-transform: none;
   }
@@ -286,10 +300,11 @@ const lee = {
   .hours .slot {
     color: #6a6b6c;
     font-family: Muli, "Segoe UI", sans-serif;
-    font-size: 16px;
-    font-weight: 800;
-    line-height: 1.35;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
   }
+  .hours .label { font-weight: 700; }
   .hours .when { font-weight: 400; }
 
   .home-offers {
@@ -437,6 +452,7 @@ const lee = {
     gap: 18px;
     padding: 36px 0 48px;
   }
+  .partner-row a { display: block; line-height: 0; }
   .partner-row img { height: auto; object-fit: contain; }
   .csna { width: 156px; }
   .hula, .ninja { width: 121px; }
@@ -454,9 +470,9 @@ const lee = {
     }
     .home-ready-copy,
     .home-ready-photos { order: 0; }
-    .home-ready-copy h2 { font-size: 40px; }
+    .home-ready-copy h2 { font-size: 50px; line-height: 70px; }
     .home-ready-copy h3.hours-title { font-size: 30px; font-weight: 800; color: #d6352f; }
-    .home-ready-copy h3 { font-size: 24px; }
+    .home-ready-copy h3 { font-size: 30px; line-height: 42px; }
     .offers-title { font-size: 36px; margin-bottom: 18px; }
     .offer-copy h3 { font-size: 24px; }
     .warrior-actions .btn { width: auto; }
@@ -482,7 +498,7 @@ const lee = {
       height: 100%;
       object-fit: cover;
     }
-    .home-ready-photos img { height: 100%; object-fit: cover; }
+    .home-ready-photos img { width: 100%; height: auto; object-fit: contain; }
     .partner-row {
       flex-direction: row;
       justify-content: space-between;
@@ -490,7 +506,9 @@ const lee = {
       margin: 0 auto;
       padding: 36px 0;
     }
-    .csna, .local { width: 140px; }
-    .hula, .ninja, .pizza, .friction { width: 120px; }
+    .csna { width: 140px; }
+    .local { width: 170px; }
+    .hula { width: 148px; }
+    .ninja, .pizza, .friction { width: 120px; }
   }
 </style>
