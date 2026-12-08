@@ -1727,7 +1727,6 @@ body.page-meet-the-team .b4-cta a.go {
     text-transform: uppercase !important;
   }
   .bullet-stack p:not(:last-child) span { font-weight: 800 !important; }
-  .bullet-bar a[href="/birthday-parties/"] { font-weight: 400 !important; }
   body.page-home .site-footer li:has(> a[href="/summer-camps-in-springfield-mo/"]),
   body.page-home .site-footer li:has(> a[href="/birthday-parties/"]) {
     font-size: 18px !important;
@@ -1799,5 +1798,86 @@ body.page-meet-the-team .b4-cta a.go {
   .page-kids-classes .camps h2 {
     font-size: 30px !important;
     text-transform: none !important;
+  }
+}
+
+/* Second hero line stays white, with no shadow. The first line stays red. */
+.b3-hero .lt-hero-b,
+.b3-hero .nf-hero-b {
+  color: rgb(248, 248, 248) !important;
+  text-shadow: none !important;
+}
+.page-summer-camps-in-springfield-mo .hero-copy h2.camp-h1b {
+  color: #fff !important;
+  text-shadow: none !important;
+}
+
+/* Coach cards: navy frame, white fill, photo on the left inside the 900px column. */
+.page-meet-the-team .b4 { background: rgb(240, 245, 250) !important; }
+.page-meet-the-team .b4-person,
+.page-meet-the-team .b4-person:nth-of-type(even) {
+  display: grid !important;
+  grid-template-columns: 372px minmax(0, 1fr) !important;
+  column-gap: 26px !important;
+  row-gap: 0 !important;
+  align-items: start !important;
+  box-sizing: border-box !important;
+  width: min(900px, calc(100% - 48px)) !important;
+  max-width: 900px !important;
+  margin: 0 auto 20px !important;
+  padding: 13px !important;
+  border: 12px solid rgb(40, 82, 118) !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  float: none !important;
+}
+.page-meet-the-team .b4-shot.mob { display: none !important; }
+.page-meet-the-team .b4-person .b4-shot.desk,
+.page-meet-the-team .b4-person:nth-of-type(even) .b4-shot.desk {
+  display: block !important;
+  grid-column: 1 !important;
+  grid-row: 1 / span 3 !important;
+  width: 372px !important;
+  height: 390px !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  align-self: start !important;
+  float: none !important;
+}
+.page-meet-the-team .b4-person h2,
+.page-meet-the-team .b4-person h3,
+.page-meet-the-team .b4-person .bio,
+.page-meet-the-team .b4-person:nth-of-type(even) h2,
+.page-meet-the-team .b4-person:nth-of-type(even) h3,
+.page-meet-the-team .b4-person:nth-of-type(even) .bio {
+  grid-column: 2 !important;
+  grid-row: auto !important;
+}
+@media (max-width: 799px) {
+  .page-meet-the-team .b4-person,
+  .page-meet-the-team .b4-person:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: min(900px, calc(100% - 48px)) !important;
+  }
+  .page-meet-the-team .b4-person .b4-shot.desk,
+  .page-meet-the-team .b4-person:nth-of-type(even) .b4-shot.desk {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    height: 220px !important;
+    object-fit: cover !important;
+  }
+  .page-meet-the-team .b4-person h2,
+  .page-meet-the-team .b4-person h3,
+  .page-meet-the-team .b4-person .bio,
+  .page-meet-the-team .b4-person:nth-of-type(even) h2,
+  .page-meet-the-team .b4-person:nth-of-type(even) h3,
+  .page-meet-the-team .b4-person:nth-of-type(even) .bio {
+    grid-column: 1 !important;
   }
 }

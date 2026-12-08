@@ -95,9 +95,10 @@
 .page-summer-camps-in-springfield-mo .hero-copy h2.camp-h1b {
   position: relative;
   z-index: 1;
-  color: #db3a34;
+  color: #fff;
   font-size: 50px;
   line-height: 50px;
+  text-shadow: none;
 }
 
 .page-competitions .hero-copy h1,
