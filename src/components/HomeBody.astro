@@ -184,7 +184,10 @@ const lee = {
 
 <section class="warrior">
   <div class="wrap warrior-grid">
-    <h2>Be an Everyday Warrior!</h2>
+        <div class="warrior-head">
+          <h4>Be an</h4>
+          <h2>Everyday Warrior!</h2>
+        </div>
     <img class="warrior-photo" loading="lazy" decoding="async" src={everyday.src} alt="Springfield Warrior Sports coaches" width={everyday.width} height={everyday.height} />
     <div class="warrior-copy">
       <p>At Springfield Warrior Sports, we know that you want to be fit, healthy, and STRONGER to take on every obstacle.</p>
@@ -233,7 +236,7 @@ const lee = {
     height: auto;
   }
   .home-ready-copy h2,
-  .warrior h2 {
+  .warrior-head h2 {
     margin: 0 0 8px;
     color: var(--color-ws-red);
     font-family: Heebo, "Arial Narrow", sans-serif;
@@ -242,6 +245,17 @@ const lee = {
     line-height: 1.1;
     text-transform: uppercase;
   }
+  .warrior-head { order: 1; }
+  .warrior-head h4 {
+    margin: 0;
+    color: var(--color-ws-red);
+    font-family: Heebo, "Arial Narrow", sans-serif;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .warrior-head h2 { margin-bottom: 0; }
   .home-ready-copy h3 {
     margin: 0 0 12px;
     color: #000;
@@ -425,7 +439,7 @@ const lee = {
     display: grid;
     gap: 8px;
   }
-  .warrior h2 { order: 1; }
+  .warrior-head { order: 1; }
   .warrior-photo {
     order: 2;
     display: block;
@@ -473,7 +487,7 @@ const lee = {
     .home-ready-copy h2 { font-size: 50px; line-height: 70px; }
     .home-ready-copy h3.hours-title { font-size: 30px; font-weight: 800; color: #d6352f; }
     .home-ready-copy h3 { font-size: 30px; line-height: 42px; }
-    .offers-title { font-size: 36px; margin-bottom: 18px; }
+    .offers-title { font-size: 50px; line-height: 1.1; margin-bottom: 18px; text-transform: uppercase; }
     .offer-copy h3 { font-size: 24px; }
     .warrior-actions .btn { width: auto; }
     .warrior { padding: 48px 0 20px; }
@@ -483,12 +497,13 @@ const lee = {
       align-items: center;
     }
     .warrior-actions { flex-wrap: nowrap; }
-    .warrior h2 {
+    .warrior-head {
       grid-column: 1;
       grid-row: 1;
       order: 0;
-      font-size: 40px;
     }
+    .warrior-head h4 { font-size: 30px; line-height: 30px; }
+    .warrior-head h2 { font-size: 50px; line-height: 1; }
     .warrior-copy { grid-column: 1; grid-row: 2; order: 0; }
     .warrior-photo {
       grid-column: 2;

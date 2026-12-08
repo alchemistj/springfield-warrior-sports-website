@@ -8,8 +8,7 @@ interface Props {
 const { current } = Astro.props;
 const logo = await logoImage("media/2023-03-SpringField-Warrior-Logo.webp", 259);
 
-const linkProps = (item: { path: string; external?: boolean }) =>
-  item.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+const linkProps = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
 <header class="site-header" data-header>
@@ -17,7 +16,7 @@ const linkProps = (item: { path: string; external?: boolean }) =>
     <nav class="bar util-links" aria-label="Utility">
       {
         utilityNav.map((item) => (
-          <a href={item.path} aria-current={item.path === current ? "page" : undefined} {...linkProps(item)}>
+          <a href={item.path} aria-current={item.path === current ? "page" : undefined} {...linkProps}>
             {item.label}
           </a>
         ))
@@ -44,7 +43,7 @@ const linkProps = (item: { path: string; external?: boolean }) =>
         }
         {
           utilityNav.map((item) => (
-            <a class="menu-only" href={item.path} {...linkProps(item)}>
+            <a class="menu-only" href={item.path} {...linkProps}>
               {item.label}
             </a>
           ))
@@ -147,26 +146,34 @@ const linkProps = (item: { path: string; external?: boolean }) =>
     width: min(1180px, calc(100% - 32px));
     margin: 0 auto;
   }
-  .util-bar { display: none; }
+  .util-bar {
+    display: block;
+    flex: 0 0 48px;
+    height: 48px;
+  }
   .util-links {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 22px;
-    min-height: 46px;
+    justify-content: center;
+    gap: 25px;
+    height: 48px;
+    min-height: 48px;
     padding: 0;
   }
   .util-links a {
     display: flex;
     align-items: center;
-    min-height: 48px;
+    height: 28px;
+    min-height: 28px;
     color: #fff;
     font-family: Heebo, "Arial Narrow", sans-serif;
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 1px;
+    line-height: 28px;
     text-decoration: none;
     text-transform: uppercase;
+    white-space: nowrap;
   }
   .main-inner {
     display: flex;
@@ -259,7 +266,8 @@ const linkProps = (item: { path: string; external?: boolean }) =>
   }
 
   @media (min-width: 1024px) {
-    .util-bar { display: block; }
+    .util-bar { flex-basis: 38px; height: 38px; }
+    .util-links { justify-content: flex-end; height: 38px; min-height: 38px; }
     .main-inner { min-height: 84px; gap: 8px; }
     .menu-btn { display: none; }
     .nav-links {

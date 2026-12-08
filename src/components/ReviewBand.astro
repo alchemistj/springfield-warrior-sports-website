@@ -14,7 +14,12 @@ const icon = quoteIcon as { src: string; width: number; height: number };
 
 <section class:list={["review-band", { continued }]}>
   <div class="review-inner">
-    {(sub || title) && <p class="review-label">{sub || title}</p>}
+    {(title || sub) && (
+      <div class="review-heads">
+        {title && <h2 class="review-title">{title}</h2>}
+        {sub && <h4 class="review-sub">{sub}</h4>}
+      </div>
+    )}
     <blockquote>
       <img class="quote-mark" src={icon.src} alt="" width="42" height="42" />
       <p>{text}</p>
@@ -34,17 +39,30 @@ const icon = quoteIcon as { src: string; width: number; height: number };
     width: min(var(--content-max), calc(100% - var(--content-pad) * 2));
     margin: 0 auto;
   }
-  .review-label {
-    margin: 0 0 12px;
-    color: #5c6570;
+  .review-heads { margin: 0 0 12px; text-align: center; }
+  .review-title,
+  .review-sub {
+    margin: 0;
     font-family: Heebo, "Arial Narrow", sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    line-height: 1.35;
     text-align: center;
-    text-transform: none;
-    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .review-title {
+    color: #d6352f;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.15;
+  }
+  .review-sub {
+    color: #000;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 1px;
+  }
+  @media (min-width: 800px) {
+    .review-title { font-size: 50px; line-height: 70px; }
+    .review-sub { font-size: 30px; line-height: 42px; }
   }
   blockquote { margin: 0; }
   .quote-mark { display: block; width: 42px; height: 42px; margin: 0 0 12px; }

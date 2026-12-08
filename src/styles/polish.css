@@ -1161,7 +1161,11 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
     clear: left;
   }
 }
-.page-wnl-competitions .wnl-top h2 { color: #d6352f !important; }
+.page-wnl-competitions .wnl-top h2 {
+  color: rgb(40, 82, 118) !important;
+  font-size: 30px !important;
+  text-transform: uppercase !important;
+}
 .page-wnl-competitions .lead-form.panel { gap: 8px !important; }
 .page-wnl-competitions .lead-form .label,
 .page-wnl-competitions .lead-form > div > label {
@@ -1526,7 +1530,6 @@ body.page-nerf-wars main p a.b3-link {
 .page-personal-training a.b3-btn {
   font-family: var(--font-heading) !important;
 }
-.review-label,
 .review-by,
 .camp-price,
 .page-summer-camps-in-springfield-mo .camp-intro p:first-child,
@@ -1697,4 +1700,52 @@ body.page-meet-the-team .b4-cta a.go {
   }
   .offer-card:not(.offer-classes) .offer-copy h3 { line-height: 28px !important; }
   .offer-classes .offer-copy h3 { line-height: 21.6px !important; }
+}
+
+/* Round 7: live heading size and case. The system sheet turns every h4 off uppercase. */
+.review-band h4.review-sub,
+.warrior-head h4 {
+  text-transform: uppercase !important;
+}
+@media (min-width: 800px) {
+  .offers-title {
+    font-size: 50px !important;
+    line-height: 1.1 !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+  }
+  .review-band h2.review-title {
+    font-size: 50px !important;
+    line-height: 70px !important;
+    text-transform: uppercase !important;
+  }
+  .review-band h4.review-sub {
+    font-size: 30px !important;
+    line-height: 42px !important;
+  }
+  .warrior-head h4 {
+    font-size: 30px !important;
+    line-height: 30px !important;
+  }
+  .warrior-head h2 {
+    font-size: 50px !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+  }
+  .page-about .persevere h2.persevere-lead {
+    font-size: 30px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+  }
+  .page-kids-classes .kids h2.h50 {
+    font-size: 50px !important;
+    text-transform: uppercase !important;
+  }
+  .page-kids-classes .camps h2 {
+    font-size: 30px !important;
+    text-transform: none !important;
+  }
 }
