@@ -1505,7 +1505,6 @@ body.page-nerf-wars main p a.b3-link {
   font-weight: 400 !important;
   line-height: 35px !important;
 }
-.bullet-bar a[href="/birthday-parties/"] { font-weight: 400 !important; }
 .page-kids-classes a.btn {
   font-family: var(--font-body) !important;
   font-weight: 400 !important;
@@ -1677,6 +1676,7 @@ body.page-meet-the-team .b4-cta a.go {
     text-transform: uppercase !important;
   }
   .bullet-stack p:not(:last-child) span { font-weight: 800 !important; }
+  .bullet-bar a[href="/birthday-parties/"] { font-weight: 400 !important; }
   body.page-home .site-footer li:has(> a[href="/summer-camps-in-springfield-mo/"]),
   body.page-home .site-footer li:has(> a[href="/birthday-parties/"]) {
     font-size: 18px !important;

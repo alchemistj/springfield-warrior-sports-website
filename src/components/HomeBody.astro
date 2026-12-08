@@ -180,8 +180,6 @@ const lee = {
   </div>
 </section>
 
-<ReviewBand title="Client Testimonials" sub="What Our Clients Say" text={jennifer.text} by={jennifer.by} />
-
 <section class="warrior">
   <div class="wrap warrior-grid">
         <div class="warrior-head">
@@ -202,7 +200,7 @@ const lee = {
   </div>
 </section>
 
-<ReviewBand text={lee.text} by={lee.by} />
+<ReviewBand title="Client Testimonials" sub="What Our Clients Say" reviews={[jennifer, lee]} />
 
 <section class="partner-band" aria-label="Partners">
   <div class="partner-row">

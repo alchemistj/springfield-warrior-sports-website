@@ -1,15 +1,21 @@
 ---
 import quoteIcon from "../assets/media/2023-03-qoute-icon.webp";
 
-interface Props {
+interface Review {
   text: string;
   by: string;
+}
+interface Props {
+  text?: string;
+  by?: string;
   title?: string;
   sub?: string;
   continued?: boolean;
+  reviews?: Review[];
 }
-const { text, by, title, sub, continued = false } = Astro.props;
+const { text = "", by = "", title, sub, continued = false, reviews } = Astro.props;
 const icon = quoteIcon as { src: string; width: number; height: number };
+const items = reviews && reviews.length > 0 ? reviews : [{ text, by }];
 ---
 
 <section class:list={["review-band", { continued }]}>
@@ -20,11 +26,13 @@ const icon = quoteIcon as { src: string; width: number; height: number };
         {sub && <h4 class="review-sub">{sub}</h4>}
       </div>
     )}
-    <blockquote>
-      <img class="quote-mark" src={icon.src} alt="" width="42" height="42" />
-      <p>{text}</p>
-      <p class="review-by">{by}</p>
-    </blockquote>
+    {items.map((item) => (
+      <blockquote>
+        <img class="quote-mark" src={icon.src} alt="" width="42" height="42" />
+        <p>{item.text}</p>
+        <p class="review-by">{item.by}</p>
+      </blockquote>
+    ))}
   </div>
 </section>
 
@@ -65,6 +73,7 @@ const icon = quoteIcon as { src: string; width: number; height: number };
     .review-sub { font-size: 30px; line-height: 42px; }
   }
   blockquote { margin: 0; }
+  blockquote + blockquote { margin-top: 32px; }
   .quote-mark { display: block; width: 42px; height: 42px; margin: 0 0 12px; }
   p {
     margin: 0;
