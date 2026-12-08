@@ -147,9 +147,7 @@ const linkProps = { target: "_blank", rel: "noopener noreferrer" };
     margin: 0 auto;
   }
   .util-bar {
-    display: block;
-    flex: 0 0 48px;
-    height: 48px;
+    display: none;
   }
   .util-links {
     display: flex;
@@ -266,7 +264,7 @@ const linkProps = { target: "_blank", rel: "noopener noreferrer" };
   }
 
   @media (min-width: 1024px) {
-    .util-bar { flex-basis: 38px; height: 38px; }
+    .util-bar { display: block; flex: 0 0 38px; height: 38px; }
     .util-links { justify-content: flex-end; height: 38px; min-height: 38px; }
     .main-inner { min-height: 84px; gap: 8px; }
     .menu-btn { display: none; }

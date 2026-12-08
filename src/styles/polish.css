@@ -553,11 +553,35 @@ a[href^="tel:"] { white-space: nowrap; }
   align-self: start;
 }
 .page-birthday-parties .bd-hero-title {
-  color: #fff;
-  font-size: clamp(32px, 4.6vw, 56px);
-  line-height: 1.12;
-  width: min(16em, 100%);
+  width: min(900px, 100%);
+  max-width: 100%;
   margin-inline: auto;
+  text-align: center;
+}
+.page-birthday-parties .bd-hero-title .bd-kicker,
+.page-birthday-parties .bd-hero-title .bd-title {
+  display: block;
+  font-size: 50px !important;
+  line-height: 50px !important;
+}
+.page-birthday-parties .bd-hero-title .bd-kicker { color: #fff !important; }
+.page-birthday-parties .bd-hero-title .bd-title { color: #db3a34 !important; }
+.page-birthday-parties .bd-hero-title .bd-place {
+  display: block;
+  color: #fff !important;
+  font-size: 40px !important;
+  line-height: 44px !important;
+}
+@media (max-width: 799px) {
+  .page-birthday-parties .bd-hero-title .bd-kicker,
+  .page-birthday-parties .bd-hero-title .bd-title {
+    font-size: 32px !important;
+    line-height: 36px !important;
+  }
+  .page-birthday-parties .bd-hero-title .bd-place {
+    font-size: 26px !important;
+    line-height: 32px !important;
+  }
 }
 .page-birthday-parties .bd-sub {
   text-align: center !important;

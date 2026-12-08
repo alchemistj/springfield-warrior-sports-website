@@ -87,7 +87,7 @@
 .page-registered-for-day-camps { --hero-h: 420px; }
 
 @media (max-width: 1023px) {
-  :root { --header-h: 120px; }
+  :root { --header-h: 72px; }
 }
 @media (min-width: 1024px) {
   :root {
