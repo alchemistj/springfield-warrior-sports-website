@@ -68,6 +68,16 @@ test("contact map shows the picture, then the Google map when it is in view", as
   expect(hits.length).toBeGreaterThan(0);
 });
 
+test("every page has one h1", async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const item of pages) {
+      await page.goto(item.path);
+      await expect(page.locator("h1"), `${item.path} at ${width}`).toHaveCount(1);
+    }
+  }
+});
+
 test("screenshots of every page", async ({ browser }) => {
   test.setTimeout(600_000);
   const sharp = (await import("sharp")).default;

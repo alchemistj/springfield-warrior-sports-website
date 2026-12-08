@@ -574,14 +574,18 @@ a[href^="tel:"] { white-space: nowrap; }
   font-family: Heebo, "Arial Narrow", sans-serif !important;
   font-weight: 900 !important;
 }
-.page-birthday-parties .bd-intro h2,
 .page-birthday-parties .bd-close h2 {
   font-size: 32px !important;
   line-height: 40px !important;
   text-transform: uppercase !important;
 }
+.page-birthday-parties .bd-intro h2 {
+  color: #000 !important;
+  font-size: 26px !important;
+  line-height: 26px !important;
+  text-transform: uppercase !important;
+}
 @media (min-width: 800px) {
-  .page-birthday-parties .bd-intro h2,
   .page-birthday-parties .bd-close h2 {
     font-size: 50px !important;
     line-height: 50px !important;

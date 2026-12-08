@@ -87,7 +87,7 @@
   letter-spacing: 0;
   text-transform: uppercase;
 }
-.page-summer-camps-in-springfield-mo .hero-copy h1.camp-h1b {
+.page-summer-camps-in-springfield-mo .hero-copy h2.camp-h1b {
   position: relative;
   z-index: 1;
   color: #db3a34;
@@ -139,7 +139,7 @@
   .page-summer-camps-in-springfield-mo .hero-copy h1,
   .page-summer-camps-in-springfield-mo .camp-h1b { width: 315px; }
   .page-summer-camps-in-springfield-mo .hero-copy h1 { font-size: 45px; line-height: 45px; }
-  .page-summer-camps-in-springfield-mo .hero-copy h1.camp-h1b { font-size: 25px; line-height: 25px; }
+  .page-summer-camps-in-springfield-mo .hero-copy h2.camp-h1b { font-size: 25px; line-height: 25px; }
 
   .page-competitions .hero-text,
   .page-competitions .hero-copy h1,
@@ -189,7 +189,7 @@
 
 /* Birthday */
 .bd-intro { padding: 40px 0 115px; text-align: center; }
-.bd-intro h1 {
+.bd-intro h2 {
   width: min(920px, 100%);
   margin-inline: auto;
   color: #000;
@@ -1013,7 +1013,7 @@
   .bd-split > div { margin-top: 0; }
   .camp-reg-title { margin-top: 16px; }
   .wnl-top h4 { margin-top: 28px; margin-bottom: 12px; }
-  .bd-intro h1 { width: 100%; max-width: 100%; }
+  .bd-intro h2 { width: 100%; max-width: 100%; }
   .bd-intro p,
   .bd-intro .bd-navy { width: 100%; }
   .bd-stress-title { font-size: 40px; line-height: 40px; }
