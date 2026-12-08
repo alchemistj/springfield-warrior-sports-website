@@ -561,33 +561,46 @@ a[href^="tel:"] { white-space: nowrap; }
 .page-birthday-parties .bd-hero-title .bd-kicker,
 .page-birthday-parties .bd-hero-title .bd-title {
   display: block;
-  font-size: 50px !important;
-  line-height: 50px !important;
+  font-family: Heebo, "Arial Narrow", sans-serif !important;
+  font-size: 70px !important;
+  font-weight: 900 !important;
+  line-height: 70px !important;
 }
 .page-birthday-parties .bd-hero-title .bd-kicker { color: #fff !important; }
 .page-birthday-parties .bd-hero-title .bd-title { color: #db3a34 !important; }
 .page-birthday-parties .bd-hero-title .bd-place {
   display: block;
   color: #fff !important;
-  font-size: 40px !important;
-  line-height: 44px !important;
+  font-family: Heebo, "Arial Narrow", sans-serif !important;
+  font-size: 45px !important;
+  font-weight: 400 !important;
+  line-height: 36px !important;
 }
 @media (max-width: 799px) {
   .page-birthday-parties .bd-hero-title .bd-kicker,
   .page-birthday-parties .bd-hero-title .bd-title {
-    font-size: 32px !important;
-    line-height: 36px !important;
+    font-size: 45px !important;
+    line-height: 45px !important;
   }
   .page-birthday-parties .bd-hero-title .bd-place {
-    font-size: 26px !important;
-    line-height: 32px !important;
+    font-size: 35px !important;
+    line-height: 36px !important;
   }
 }
 .page-birthday-parties .bd-sub {
   text-align: center !important;
-  width: min(18em, 100%) !important;
+  width: max-content !important;
+  max-width: 100% !important;
   margin-left: auto !important;
   margin-right: auto !important;
+  font-family: Heebo, "Arial Narrow", sans-serif !important;
+  font-size: 26px !important;
+  font-weight: 400 !important;
+  line-height: 36.4px !important;
+  color: #fff !important;
+}
+@media (max-width: 799px) {
+  .page-birthday-parties .bd-sub { line-height: 31.2px !important; }
 }
 .page-birthday-parties .bd-intro h2,
 .page-birthday-parties .bd-stress-title,
@@ -1617,7 +1630,7 @@ body.page-nerf-wars main p a.b3-link {
   line-height: 20px !important;
 }
 .page-birthday-parties h2.bd-more { font-weight: 300 !important; }
-.page-birthday-parties h3.bd-sub { font-weight: 900 !important; }
+.page-birthday-parties h3.bd-sub { font-weight: 400 !important; }
 .page-homeschool-sports-and-classes-springfield-mo h3.light { font-weight: 800 !important; }
 .page-homeschool-sports-and-classes-springfield-mo h3.light .range { font-weight: 400 !important; }
 .page-meet-the-team p.mid,
