@@ -1646,3 +1646,55 @@ body.page-meet-the-team .b4-cta a.go {
   text-transform: none !important;
   letter-spacing: 2px !important;
 }
+
+/* Round 6: phone type. Desktop rules above stay in place. */
+@media (max-width: 799px) {
+  .home-ready .hours li,
+  .page-nerf-wars .b3-facts li,
+  .page-laser-tag .b3-facts li,
+  .b4-hl li,
+  .page-homeschool-sports-and-classes-springfield-mo .hs-facts li,
+  .fit-grid li {
+    line-height: 31.5px !important;
+  }
+  .home-ready .hours .slot { font-size: 16px !important; }
+  .page-homeschool-sports-and-classes-springfield-mo .hs-facts span {
+    line-height: 41.4px !important;
+  }
+  .home-ready-copy h2 { line-height: 32px !important; }
+  main .bullet-stack p a:not(.btn):not(.b3-btn) {
+    font-size: 18px !important;
+    line-height: 41.4px !important;
+    text-transform: uppercase !important;
+  }
+  .bullet-stack span {
+    font-family: var(--font-body) !important;
+    font-size: 18px !important;
+    line-height: 41.4px !important;
+    text-transform: uppercase !important;
+  }
+  .bullet-stack p:not(:last-child) span { font-weight: 800 !important; }
+  body.page-home .site-footer li:has(> a[href="/summer-camps-in-springfield-mo/"]),
+  body.page-home .site-footer li:has(> a[href="/birthday-parties/"]) {
+    font-size: 18px !important;
+    line-height: 31.5px !important;
+  }
+  .page-summer-camps-in-springfield-mo .camp-intro p:first-child,
+  .page-summer-camps-in-springfield-mo .camp-intro p:last-child {
+    font-size: 18px !important;
+    line-height: 31.5px !important;
+  }
+  body.page-birthday-parties main p.bd-book-line a,
+  body.page-birthday-parties main p.bd-book-line a[href^="tel:"] {
+    font-size: 18px !important;
+    line-height: 28.8px !important;
+  }
+}
+@media (max-width: 640px) {
+  .offer-copy h3 {
+    font-size: 20px !important;
+    text-transform: uppercase !important;
+  }
+  .offer-card:not(.offer-classes) .offer-copy h3 { line-height: 28px !important; }
+  .offer-classes .offer-copy h3 { line-height: 21.6px !important; }
+}
