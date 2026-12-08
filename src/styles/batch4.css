@@ -23,7 +23,7 @@
 .b4-team-hero h1,
 .b4-team-hero .m-title {
   margin: 0;
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-weight: 900;
   letter-spacing: 0;
@@ -49,7 +49,7 @@
 .b4-gym-hero h1 {
   width: min(1150px, calc(100% - 42px));
   margin: 0 auto;
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 70px;
   font-weight: 900;
@@ -116,7 +116,7 @@
 .b4-person h3 .role { white-space: nowrap; }
 .b4-person h3 {
   margin-top: 2px;
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 20px;
   font-weight: 400;
@@ -158,7 +158,7 @@
   margin-inline: auto;
 }
 .b4-cta h2 {
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 50px;
   font-weight: 900;
@@ -266,7 +266,7 @@
 .b4-gym h2 {
   width: fit-content;
   max-width: 100%;
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 50px;
   font-weight: 900;
@@ -355,7 +355,7 @@
 .b4-close h2 + h4,
 .b4-close h2 + p { margin-top: 26px; }
 .b4-close h2 {
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 50px;
   font-weight: 900;
@@ -386,7 +386,7 @@
 .b4-thanks h1 {
   width: min(535px, 100%);
   margin: 0 0 16px;
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 50px;
   font-weight: 900;

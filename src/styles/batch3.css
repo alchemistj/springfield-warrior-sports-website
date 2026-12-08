@@ -34,7 +34,7 @@
 }
 .b3-hero.hero-copy .fit-hero-a,
 .b3-hero.hero-copy .pt-hero {
-  color: #d6352f;
+  color: #db3a34;
   font-size: 45px;
   line-height: 45px;
 }
@@ -49,12 +49,12 @@
 .b3-hero.hero-copy .pk-hero,
 .b3-hero.hero-copy .lt-hero,
 .b3-hero.hero-copy .nf-hero {
-  color: #d6352f;
+  color: #db3a34;
   font-size: 32px;
   line-height: 32px;
 }
 .b3-hero.hero-copy .lt-hero-b,
-.b3-hero.hero-copy .nf-hero-b { color: rgb(248, 248, 248); }
+.b3-hero.hero-copy .nf-hero-b { color: #db3a34; }
 .b3-hero.hero-copy .lt-ages {
   width: fit-content;
   margin: 11px auto 0;
@@ -97,7 +97,7 @@
   width: fit-content;
   max-width: 100%;
   margin-inline: auto;
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 32px;
   font-weight: 900;
@@ -111,7 +111,7 @@
   width: fit-content;
   max-width: 100%;
   margin-inline: 0;
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 25px;
   font-weight: 900;
@@ -231,7 +231,7 @@
 .fit-price p { color: #fff; font-size: 18px; line-height: 29px; }
 .fit-price .fit-lead { width: min(865px, 100%); margin: 26px auto 0; }
 .fit-price .ice { color: rgb(135, 204, 237); font-weight: 600; }
-.fit-price .w600 { font-weight: 600; }
+.fit-price .w600 { color: rgb(135, 204, 237); font-weight: 600; }
 .fit-price .choose { width: fit-content; margin: 18px auto 0; }
 .fit-card {
   box-sizing: content-box;
@@ -244,7 +244,7 @@
   text-align: left;
 }
 .fit-grid { display: grid; gap: 0; padding: 40px 25px; }
-.fit-grid li { margin: 0 0 9px; color: rgba(41, 41, 41, 0.99); font-size: 22px; font-weight: 600; line-height: 26px; text-align: left; gap: 0; }
+.fit-grid li { margin: 0 0 9px; color: rgba(41, 41, 41, 0.99); font-size: 22px; font-weight: 600; line-height: 26px; text-align: center; justify-content: center; gap: 0; }
 .fit-grid .navy { color: rgb(40, 82, 118); font-weight: 600; }
 .fit-grid svg { width: 26px; height: 26px; max-height: 26px; flex: 0 0 26px; margin: 3px 15px 0 0; fill: #d6352f; }
 .fit-price .b3-btn { margin-top: 30px; }
@@ -620,7 +620,7 @@
 .hs-facts svg { flex: 0 0 18px; width: 18px; height: 18px; max-height: 18px; margin-top: 11px; fill: #d6352f; }
 .hs-card .b3-btn { width: 100%; margin-top: 16px; }
 .hs-book { padding: 70px 0 90px; text-align: center; }
-.hs-book h2 { color: #d6352f; }
+.hs-book h2 { color: #db3a34; }
 .hs-book h4 {
   width: min(952px, 100%);
   margin: 18px auto 0;

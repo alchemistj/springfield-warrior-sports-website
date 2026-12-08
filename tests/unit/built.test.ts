@@ -26,7 +26,9 @@ describe("built site", () => {
     for (const page of pages) {
       const html = distHtml(page.path);
       expect(decodeHtml(html)).toContain(`<title>${page.title}</title>`);
-      expect(html.match(/<h1[\s>]/g)?.length).toBe(1);
+      // Live heading check, 8 Dec 2026: birthday "Kids Will Have a Blast" and camps "At Our Incredible Summer Camps" are h1s, so those two pages have two.
+      const twoH1 = page.slug === "birthday-parties" || page.slug === "summer-camps-in-springfield-mo";
+      expect(html.match(/<h1[\s>]/g)?.length, page.slug).toBe(twoH1 ? 2 : 1);
       expect(html).toContain(page.h1.split(" ").slice(0, 2).join(" "));
       if (!page.index) expect(html).toContain("noindex");
       // Josh's address decision (2 Nov 2026) replaces the old contact-page address line.

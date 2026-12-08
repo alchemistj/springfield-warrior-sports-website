@@ -57,7 +57,7 @@
   line-height: 70px;
 }
 .page-birthday-parties .bd-kicker { color: #fff; }
-.page-birthday-parties .bd-title { color: #d6352f; padding-bottom: 8px; }
+.page-birthday-parties .bd-title { color: #db3a34; padding-bottom: 8px; }
 .page-birthday-parties .bd-place {
   color: #fff;
   font-family: Heebo, "Arial Narrow", sans-serif;
@@ -79,7 +79,7 @@
 .page-summer-camps-in-springfield-mo .camp-h1b {
   width: min(920px, 100%);
   margin: 0 auto;
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 70px;
   font-weight: 900;
@@ -87,10 +87,10 @@
   letter-spacing: 0;
   text-transform: uppercase;
 }
-.page-summer-camps-in-springfield-mo .camp-h1b {
+.page-summer-camps-in-springfield-mo .hero-copy h1.camp-h1b {
   position: relative;
   z-index: 1;
-  color: #fff;
+  color: #db3a34;
   font-size: 50px;
   line-height: 50px;
 }
@@ -115,7 +115,7 @@
 .page-contact .hero-copy h1 {
   width: 100%;
   margin: 0 auto;
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 50px;
   font-weight: 900;
@@ -139,7 +139,7 @@
   .page-summer-camps-in-springfield-mo .hero-copy h1,
   .page-summer-camps-in-springfield-mo .camp-h1b { width: 315px; }
   .page-summer-camps-in-springfield-mo .hero-copy h1 { font-size: 45px; line-height: 45px; }
-  .page-summer-camps-in-springfield-mo .camp-h1b { font-size: 25px; line-height: 25px; }
+  .page-summer-camps-in-springfield-mo .hero-copy h1.camp-h1b { font-size: 25px; line-height: 25px; }
 
   .page-competitions .hero-text,
   .page-competitions .hero-copy h1,
@@ -270,7 +270,7 @@
 .bd-book h2 {
   width: fit-content;
   margin: 0 auto 16px;
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 50px;
   font-weight: 900;
@@ -315,7 +315,7 @@
 .bd-split h3,
 .bd-battles h3 {
   margin: 24px 0 12px;
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 40px;
   font-weight: 900;
@@ -357,7 +357,7 @@
 .bd-mem-copy { width: min(535px, calc(100% - 40px)); margin-left: max(20px, calc((100% - 1150px) / 2)); }
 .bd-mem h2 {
   width: min(535px, 100%);
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 50px;
   font-weight: 900;
@@ -419,7 +419,7 @@
 .camp-copy > h2,
 .camp-reg-title,
 .b2-form-title {
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-weight: 900;
   text-align: left;
@@ -697,7 +697,7 @@
 .comp-intro h3 {
   width: min(1150px, 100%);
   margin: 36px auto 16px;
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 40px;
   font-weight: 900;
@@ -856,7 +856,7 @@
 .contact-grid { padding-top: 56px; padding-bottom: 180px; }
 .contact-copy { width: min(568px, 100%); }
 .contact-copy h2 {
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 50px;
   font-weight: 900;
@@ -914,7 +914,7 @@
 .b2-quotes.camps { padding-bottom: 194px; }
 .b2-quote-title {
   margin: 0;
-  color: #d6352f;
+  color: #db3a34;
   font-family: Heebo, "Arial Narrow", sans-serif;
   font-size: 50px;
   font-weight: 900;

@@ -335,7 +335,7 @@ a[href^="tel:"] { white-space: nowrap; }
 .event-soon, .b2-form-title {
   font-family: var(--font-heading) !important;
   font-weight: 900 !important;
-  color: var(--color-ws-red) !important;
+  color: #db3a34 !important;
   font-size: 50px !important;
   line-height: 70px !important;
   margin: 0 0 16px !important;
@@ -594,13 +594,16 @@ a[href^="tel:"] { white-space: nowrap; }
 .page-birthday-parties .bd-battles h3.bd-kind {
   margin-top: 28px !important;
 }
-.page-birthday-parties .bd-intro h2,
-.page-birthday-parties .bd-stress-title,
-.page-birthday-parties .bd-more,
-.page-birthday-parties .bd-mem h2 {
-  color: #d6352f !important;
+.page-birthday-parties .bd-stress-title {
+  color: rgb(12, 17, 21) !important;
 }
-.page-birthday-parties .bd-book h2,
+.page-birthday-parties .bd-more {
+  color: #000 !important;
+}
+.page-birthday-parties .bd-mem h2,
+.page-birthday-parties .bd-book h2 {
+  color: #db3a34 !important;
+}
 .page-birthday-parties .bd-close h2 {
   color: #fff !important;
 }
@@ -611,10 +614,13 @@ a[href^="tel:"] { white-space: nowrap; }
 .page-birthday-parties .bd-pizza h3 {
   width: auto;
   max-width: 100%;
-  color: #285276;
+  color: #db3a34;
 }
-.page-birthday-parties .bd-battles h3,
+.page-birthday-parties .bd-battles h3:not(.bd-kind),
 .page-birthday-parties .bd-split h3 {
+  color: #db3a34;
+}
+.page-birthday-parties .bd-battles h3.bd-kind {
   color: #285276;
 }
 .page-birthday-parties .bd-policy {
@@ -674,7 +680,7 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
   background: rgba(0, 0, 0, 0.55);
 }
 .page-personal-training .pt-form .b3-wrap { position: relative; z-index: 1; }
-.page-personal-training .pt-form h2,
+.page-personal-training .pt-form h2 { color: #db3a34 !important; }
 .page-personal-training .pt-form h4,
 .page-personal-training .pt-form .pt-line { color: #fff !important; }
 
@@ -999,12 +1005,14 @@ main :where(a:not(.btn):not(.b3-btn):not(.go):not(.comp-btn):not(.cta-phone):not
     margin-left: auto !important;
     margin-right: auto !important;
   }
+  .b4-team-hero .col { justify-content: center !important; }
   .b4-team-hero h1 {
     width: max-content !important;
     max-width: 420px !important;
     margin-left: auto !important;
-    margin-right: 0 !important;
-    text-align: right !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    color: #db3a34 !important;
   }
 }
 @media (min-width: 800px) {
@@ -1501,6 +1509,7 @@ body.page-about main p.p18 a.red-link {
 }
 body.page-laser-tag main p a.b3-link,
 body.page-nerf-wars main p a.b3-link {
+  color: rgb(47, 138, 228) !important;
   font-size: 20px !important;
   font-weight: 400 !important;
   line-height: 35px !important;
@@ -1603,6 +1612,7 @@ body.page-birthday-parties main p:not(.bd-book-line) a[href="/schedule-birthday-
   line-height: 28px !important;
 }
 body.page-birthday-parties main p.bd-book-line a {
+  color: rgb(135, 204, 237) !important;
   font-size: 22px !important;
   line-height: 35.2px !important;
 }
@@ -1725,6 +1735,7 @@ body.page-meet-the-team .b4-cta a.go {
     line-height: 42px !important;
   }
   .warrior-head h4 {
+    color: #000 !important;
     font-size: 30px !important;
     line-height: 30px !important;
   }
