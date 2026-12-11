@@ -41,6 +41,8 @@ const linkProps = { target: "_blank", rel: "noopener noreferrer" };
             </a>
           ))
         }
+        {/* FF Council, 10 Dec 2026: live's menu has Competitions; phones only, desktop header unchanged. */}
+        <a class="menu-only" href="/competitions/" aria-current={current === "/competitions/" ? "page" : undefined}>Competitions</a>
         {
           utilityNav.map((item) => (
             <a class="menu-only" href={item.path} {...linkProps}>
