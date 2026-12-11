@@ -32,9 +32,12 @@ test("desktop and mobile layout", async ({ page }) => {
   await expect(page.locator(".call-bar")).toBeVisible();
   const bar = page.locator(".call-bar");
   await expect(bar.locator("a").nth(0)).toHaveAttribute("href", "tel:+14178947319");
-  // Josh, 15 Nov 2026: the second button is Contact Us, not Book a Party.
-  await expect(bar.locator("a").nth(1)).toHaveAttribute("href", "/contact/");
-  await expect(bar.locator("a").nth(1)).toHaveText("Contact Us");
+  // FF Council, 10 Dec 2026: Waiver sits between Call and Contact Us on phones.
+  await expect(bar.locator("a").nth(1)).toHaveAttribute("href", "https://waiver.smartwaiver.com/w/573a0ba38a114/web/");
+  await expect(bar.locator("a").nth(1)).toHaveText("Waiver");
+  // Josh, 15 Nov 2026: the last button is Contact Us, not Book a Party.
+  await expect(bar.locator("a").nth(2)).toHaveAttribute("href", "/contact/");
+  await expect(bar.locator("a").nth(2)).toHaveText("Contact Us");
   const desktopLinks = await page.locator("#site-menu a").evaluateAll((nodes) => nodes.map((node) => (node.textContent || "").trim()));
   await page.locator("[data-menu]").click();
   await expect(page.locator("#site-menu")).toBeVisible();
@@ -48,7 +51,7 @@ test("booking page call bar stays on Contact Us", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/schedule-birthday-party/");
   // Josh, 15 Nov 2026: Contact Us replaces the old jump-to-form Book a Party button.
-  await expect(page.locator(".call-bar a").nth(1)).toHaveAttribute("href", "/contact/");
+  await expect(page.locator(".call-bar a").nth(2)).toHaveAttribute("href", "/contact/");
   await expect(page.locator("#party-form")).toBeVisible();
   await expect(page.locator("h1")).toHaveText("Book a Birthday Party");
 });
@@ -66,6 +69,16 @@ test("contact map shows the picture, then the Google map when it is in view", as
   await frame.scrollIntoViewIfNeeded();
   await expect(frame.locator("iframe")).toBeAttached({ timeout: 8000 });
   expect(hits.length).toBeGreaterThan(0);
+});
+
+test("every page has one h1", async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const item of pages) {
+      await page.goto(item.path);
+      await expect(page.locator("h1"), `${item.path} at ${width}`).toHaveCount(1);
+    }
+  }
 });
 
 test("screenshots of every page", async ({ browser }) => {

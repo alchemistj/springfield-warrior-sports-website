@@ -8,7 +8,9 @@ const images = import.meta.glob("../assets/media/2023-03-SpringField-Warrior-Log
 }) as Record<string, { src: string; width: number; height: number } | string>;
 const logo = images["../assets/media/2023-03-SpringField-Warrior-Logo.webp"];
 const logoSrc = typeof logo === "string" ? logo : logo?.src;
-const hourLines = [...site.hours.map((row) => row.text), site.sundayNote, site.preschoolNote];
+const hourLines = [...site.hours.map((row) => row.text), site.sundayNote];
+const preschoolLabel = "Preschool hours:";
+const preschoolWhen = "Tuesday mornings from 9:30am-11:30am";
 ---
 
 <footer class="site-footer">
@@ -18,10 +20,10 @@ const hourLines = [...site.hours.map((row) => row.text), site.sundayNote, site.p
       {logoSrc && <img src={logoSrc} alt="" width="220" height="63" />}
       <p class="desc">Our accomplished and award winning Crew are here to help you find your strength and enjoy your workouts.</p>
       <div class="socials">
-        <a class="soc" href={site.facebook} aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+        <a class="soc" href={site.facebook} aria-label="Facebook" target="_blank" rel="nofollow noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4V10c0-.6.4-1 1-1z" /></svg>
         </a>
-        <a class="soc" href={site.instagram} aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+        <a class="soc" href={site.instagram} aria-label="Instagram" target="_blank" rel="nofollow noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm10 2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-5 3.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 1.6A2.2 2.2 0 1 0 14.2 12 2.2 2.2 0 0 0 12 9.8zM17.4 6.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z" /></svg>
         </a>
       </div>
@@ -55,6 +57,7 @@ const hourLines = [...site.hours.map((row) => row.text), site.sundayNote, site.p
       <p><span class="lab">Hours</span></p>
       <ul class="hours">
         {hourLines.map((line) => <li>{line}</li>)}
+        <li class="preschool"><span class="pre-label">{preschoolLabel}</span> <span class="pre-when range">{preschoolWhen}</span></li>
       </ul>
       <p><span class="lab">Service area</span> {city.serviceArea.join(", ")}</p>
     </div>
@@ -108,9 +111,9 @@ const hourLines = [...site.hours.map((row) => row.text), site.sundayNote, site.p
   .lab {
     display: block;
     color: #f0c7c5;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
   }
   .socials { display: flex; gap: 8px; margin: 0 0 14px; }
   .soc {
@@ -120,7 +123,7 @@ const hourLines = [...site.hours.map((row) => row.text), site.sundayNote, site.p
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: #db3a34;
+    background: #d6352f;
   }
   .soc svg { width: 16px; height: 16px; fill: #fff; }
   .foot-links, .hours {
@@ -128,7 +131,20 @@ const hourLines = [...site.hours.map((row) => row.text), site.sundayNote, site.p
     padding: 0;
     list-style: none;
   }
-  .foot-links li, .hours li { margin: 0 0 6px; }
+  .foot-links li { margin: 0; }
+  .hours li { margin: 0 0 6px; }
+  .foot-links a,
+  a[href^="tel:"],
+  a[href^="mailto:"] {
+    display: inline-block;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding-block: 14px;
+    line-height: 20px;
+  }
+  .hours li { white-space: nowrap; }
+  .preschool { white-space: normal; }
+  .pre-when { white-space: nowrap; }
   .pages { margin-top: 4px; }
   .copy-bar {
     background: #000;
@@ -138,18 +154,24 @@ const hourLines = [...site.hours.map((row) => row.text), site.sundayNote, site.p
     width: min(var(--content-max), calc(100% - var(--content-pad) * 2));
     margin: 0 auto;
     color: #fff;
-    font-size: 13px;
-    font-weight: 600;
+    font-family: Epilogue, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    line-height: 23.8px;
     text-align: center;
   }
   @media (min-width: 900px) {
     .foot {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      column-gap: 20px;
+      width: min(1200px, calc(100% - var(--content-pad) * 2));
+      grid-template-columns: 1fr 1fr 1fr 1.7fr;
+      column-gap: 24px;
       align-items: start;
     }
   }
   @media (max-width: 767px) {
+    .preschool { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+    .hours li:not(.preschool) { white-space: normal; }
     .site-footer {
       padding-bottom: calc(var(--callbar-h) + env(safe-area-inset-bottom, 0px));
     }

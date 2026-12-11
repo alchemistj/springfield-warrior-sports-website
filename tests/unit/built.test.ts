@@ -26,7 +26,8 @@ describe("built site", () => {
     for (const page of pages) {
       const html = distHtml(page.path);
       expect(decodeHtml(html)).toContain(`<title>${page.title}</title>`);
-      expect(html.match(/<h1[\s>]/g)?.length).toBe(1);
+      // Structure rule: one h1 per page. Live uses two on birthday and camps; those second lines stay h2s.
+      expect(html.match(/<h1[\s>]/g)?.length, page.slug).toBe(1);
       expect(html).toContain(page.h1.split(" ").slice(0, 2).join(" "));
       if (!page.index) expect(html).toContain("noindex");
       // Josh's address decision (2 Nov 2026) replaces the old contact-page address line.
@@ -48,6 +49,16 @@ describe("built site", () => {
         .filter((sentence) => !/active, exciting days during school break at our fun day camps/i.test(sentence))
         .filter((sentence) => !/half-day and full-days camp options/i.test(sentence))
         .filter((sentence) => !/call with questions or to register by phone|discounts and get registered/i.test(sentence))
+        // Audit, 20 Nov 2026: spec copy C1–C4 and C8 replace these live sentences.
+        .filter((sentence) => !/register over the phone in order to qualify/i.test(sentence))
+        .filter((sentence) => !/Summer camp investment monies can be pro-rated/i.test(sentence))
+        .filter((sentence) => !/improve their coordination skills — all while making new friends/i.test(sentence))
+        .filter((sentence) => !/^Cost: \$179 per child; member and sibling discounts/i.test(sentence))
+        .filter((sentence) => !/^For ages 6-15 years old\.$/i.test(sentence))
+        .filter((sentence) => !/Check the links below for scheduled competitions/i.test(sentence))
+        .filter((sentence) => !/click here to book a trial class for only \$ 5/i.test(sentence))
+        // Round 4: the booking steps keep their words and take their numbers from the list.
+        .map((sentence) => sentence.replace(/ \d+\.$/, ""))
         .filter((sentence) => !text.includes(sentence))
         .filter((sentence) => ![...visible.values()].some((other) => other.includes(sentence)));
       expect(missing, page.slug).toEqual([]);

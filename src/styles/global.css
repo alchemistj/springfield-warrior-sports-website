@@ -86,6 +86,9 @@
 .page-registered-for-csna-competition,
 .page-registered-for-day-camps { --hero-h: 420px; }
 
+@media (max-width: 1023px) {
+  :root { --header-h: 72px; }
+}
 @media (min-width: 1024px) {
   :root {
     --header-h: 139px;
@@ -228,7 +231,7 @@ body { position: relative; }
 .hero-size-lg h1 { font-size: 45px; }
 .hero-size-sm h1 { font-size: 26px; line-height: 1.3; }
 .hero-copy.tone-red h1 {
-  color: var(--color-ws-red);
+  color: #db3a34;
 }
 .page-about .hero-copy h1 {
   margin-inline: auto;
@@ -406,7 +409,7 @@ body { position: relative; }
   white-space: nowrap;
 }
 .bullet-line .dot {
-  color: rgb(219, 58, 52);
+  color: #d6352f;
   font-family: Muli;
   font-style: italic;
   font-weight: 800;
@@ -440,7 +443,7 @@ body { position: relative; }
 .bullet-stack svg {
   width: 10px;
   height: 10px;
-  fill: rgb(219, 58, 52);
+  fill: #d6352f;
 }
 .bullet-stack span {
   display: inline-block;
@@ -579,7 +582,7 @@ body { position: relative; }
   width: 100%;
 }
 .split-title .t-red {
-  color: var(--color-ws-red);
+  color: #db3a34;
   font-family: var(--font-heading);
   font-size: 32px;
   font-weight: 900;
@@ -609,7 +612,7 @@ body { position: relative; }
   text-align: center;
 }
 .split-title.tone-split .t-red {
-  color: var(--color-ws-red);
+  color: #db3a34;
 }
 .split-title.light .t-red,
 .split-title.light .t-thin,
@@ -635,9 +638,9 @@ body { position: relative; }
 .prose {
   margin: 0 0 14px;
   color: var(--color-ws-text);
-  font-family: var(--font-thin);
+  font-family: var(--font-body);
   font-size: 16px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
 }
 .section.ink p,
@@ -965,7 +968,7 @@ body { position: relative; }
 }
 .trio h3 {
   margin: 0 0 8px;
-  color: var(--color-ws-red);
+  color: #db3a34;
   font-family: var(--font-heading);
   font-size: 22px;
   font-weight: 800;
@@ -1128,10 +1131,14 @@ body { position: relative; }
 }
 .hp {
   position: absolute;
-  left: -9999px;
   width: 1px;
   height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 .form-status {
   min-height: 1.4em;

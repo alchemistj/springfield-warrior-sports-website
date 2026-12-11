@@ -1,34 +1,44 @@
 ---
 import quoteIcon from "../assets/media/2023-03-qoute-icon.webp";
 
-interface Props {
+interface Review {
   text: string;
   by: string;
+}
+interface Props {
+  text?: string;
+  by?: string;
   title?: string;
   sub?: string;
-  as?: "h1" | "h2";
   continued?: boolean;
+  reviews?: Review[];
 }
-const { text, by, title, sub, as = "h2", continued = false } = Astro.props;
-const Title = as;
+const { text = "", by = "", title, sub, continued = false, reviews } = Astro.props;
 const icon = quoteIcon as { src: string; width: number; height: number };
+const items = reviews && reviews.length > 0 ? reviews : [{ text, by }];
 ---
 
 <section class:list={["review-band", { continued }]}>
   <div class="review-inner">
-    {title && <Title class="review-title">{title}</Title>}
-    {sub && <h3 class="review-sub">{sub}</h3>}
-    <blockquote>
-      <img class="quote-mark" src={icon.src} alt="" width="42" height="42" />
-      <p>{text}</p>
-      <p class="review-by">{by}</p>
-    </blockquote>
+    {(title || sub) && (
+      <div class="review-heads">
+        {title && <h2 class="review-title">{title}</h2>}
+        {sub && <h4 class="review-sub">{sub}</h4>}
+      </div>
+    )}
+    {items.map((item) => (
+      <blockquote>
+        <img class="quote-mark" src={icon.src} alt="" width="42" height="42" />
+        <p>{item.text}</p>
+        <p class="review-by">{item.by}</p>
+      </blockquote>
+    ))}
   </div>
 </section>
 
 <style>
   .review-band {
-    background: #e5eaed;
+    background: #d4e0ea;
     padding: 36px 0;
   }
   .review-band.continued { padding-top: 8px; }
@@ -37,26 +47,34 @@ const icon = quoteIcon as { src: string; width: number; height: number };
     width: min(var(--content-max), calc(100% - var(--content-pad) * 2));
     margin: 0 auto;
   }
-  .review-title {
-    margin: 0 0 6px;
-    color: #d6352f;
+  .review-heads { margin: 0 0 12px; text-align: center; }
+  .review-title,
+  .review-sub {
+    margin: 0;
     font-family: Heebo, "Arial Narrow", sans-serif;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .review-title {
+    color: #db3a34;
     font-size: 32px;
     font-weight: 900;
     line-height: 1.15;
-    text-align: center;
-    text-transform: none;
   }
   .review-sub {
-    margin: 0 0 16px;
-    color: #171716;
-    font-family: Heebo, "Arial Narrow", sans-serif;
-    font-size: 18px;
-    font-weight: 400;
-    text-align: center;
+    color: #000;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 1px;
+  }
+  @media (min-width: 800px) {
+    .review-title { font-size: 50px; line-height: 70px; }
+    .review-sub { font-size: 30px; line-height: 42px; }
   }
   blockquote { margin: 0; }
-  .quote-mark { display: block; width: 42px; height: 42px; margin: 0 auto 12px; }
+  blockquote + blockquote { margin-top: 32px; }
+  .quote-mark { display: block; width: 42px; height: 42px; margin: 0 0 12px; }
   p {
     margin: 0;
     color: #171716;
@@ -67,6 +85,6 @@ const icon = quoteIcon as { src: string; width: number; height: number };
   .review-by {
     margin-top: 12px;
     color: #d6352f;
-    font-weight: 800;
+    font-weight: 400;
   }
 </style>
