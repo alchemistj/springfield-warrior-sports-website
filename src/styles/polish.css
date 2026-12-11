@@ -1890,3 +1890,10 @@ body.page-meet-the-team .b4-cta a.go {
   font-size: 13px !important;
   line-height: 19px !important;
 }
+/* Three buttons in the phone sticky bar (Call, Waiver, Contact Us) fit on one line each at 320 and up. */
+.call-bar .cb-btn {
+  padding: 12px 6px !important;
+  font-size: 14px !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+}
