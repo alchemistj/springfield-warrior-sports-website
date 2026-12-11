@@ -1881,3 +1881,12 @@ body.page-meet-the-team .b4-cta a.go {
     grid-column: 1 !important;
   }
 }
+
+/* Dec 10 Council design read: match live phone sizes. */
+@media (max-width: 799px) {
+  .home-ready .hours li span { font-size: 16px !important; line-height: 20px !important; }
+}
+.page-schedule-birthday-party .lead-form .sub {
+  font-size: 13px !important;
+  line-height: 19px !important;
+}

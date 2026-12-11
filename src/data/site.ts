@@ -84,8 +84,11 @@ export const footerLinks = [
 ] as const;
 
 // Josh, 15 Nov 2026: the sticky bar is Call and Contact Us. No Book a Party.
+// FF Council, 10 Dec 2026: phones hide the black top bar (#11), so the waiver
+// joins the sticky bar between Call and Contact Us. Contact Us still goes to /contact/.
 export const stickyBar = {
   callLabel: "Call",
+  waiverLabel: "Waiver",
   contactLabel: "Contact Us",
   contactPath: "/contact/",
 } as const;
