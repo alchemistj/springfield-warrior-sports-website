@@ -18,7 +18,6 @@ interface Props {
 }
 const { route } = Astro.props;
 const canonical = canonicalUrl(route.path);
-const gaId = site.ga4;
 ---
 
 <!doctype html>
@@ -43,27 +42,13 @@ const gaId = site.ga4;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script type="application/ld+json" set:html={jsonLd(localBusinessSchema())} />
     <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema(route))} />
-    <script is:inline define:vars={{ gaId }}>
-      (function () {
-        let fired = false;
-        function go() {
-          if (fired) return;
-          fired = true;
-          const s = document.createElement("script");
-          s.async = true;
-          s.src = "https://www.googletagmanager.com/gtag/js?id=" + gaId;
-          document.head.appendChild(s);
-          window.dataLayer = window.dataLayer || [];
-          function gtag(...args) { window.dataLayer.push(args); }
-          window.gtag = gtag;
-          gtag("js", new Date());
-          gtag("config", gaId);
-        }
-        window.addEventListener("load", function () { setTimeout(go, 3000); }, { once: true });
-        ["pointerdown", "keydown", "touchstart"].forEach(function (name) {
-          window.addEventListener(name, go, { once: true, passive: true });
-        });
-      })();
+    <!-- Google tag (gtag.js): literal standard snippet in <head> so Search Console can verify ownership through GA4. async = does not block rendering. Literal ID on purpose (matches site.ga4). -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-DLZRG9QF8J"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-DLZRG9QF8J");
     </script>
   </head>
   <body class={`page-${route.key}`}>
