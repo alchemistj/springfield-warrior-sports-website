@@ -1,10 +1,9 @@
 ---
 import { pageBySlug } from "../../data/content";
+import FactIcon from "../batch2/FactIcon.astro";
 import { media } from "../batch2/media";
 
 const pin = "M12,2C15.31,2 18,4.66 18,7.95C18,12.41 12,19 12,19C12,19 6,12.41 6,7.95C6,4.66 8.69,2 12,2M12,6A2,2 0 0,0 10,8A2,2 0 0,0 12,10A2,2 0 0,0 14,8A2,2 0 0,0 12,6M20,19C20,21.21 16.42,23 12,23C7.58,23 4,21.21 4,19C4,17.71 5.22,16.56 7.11,15.83L7.75,16.74C6.67,17.19 6,17.81 6,18.5C6,19.88 8.69,21 12,21C15.31,21 18,19.88 18,18.5C18,17.81 17.33,17.19 16.25,16.74L16.89,15.83C18.78,16.56 20,17.71 20,19Z";
-const check = "M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z";
-
 const gyms = [
   {
     href: "https://ragearmy.com/",
@@ -129,7 +128,11 @@ const ninjaClass = "Adult Ninja Fitness class";
     {
       /* Live breaks one sentence across three lines ("swing, climb, / and train … Springfield Warrior Sports / one of the most unique gyms around.").
          Join it back into one sentence; the last line's own second sentence stays its own paragraph. */
-      [call[0], `${call[1]} ${call[2]} one of the most unique gyms around.`, call[3].replace(/^one of the most unique gyms around\.\s*/, "")].map((text) => {
+      [
+        call[0] ?? "",
+        `${call[1] ?? ""} ${call[2] ?? ""} one of the most unique gyms around.`,
+        (call[3] ?? "").replace(/^one of the most unique gyms around\.\s*/, ""),
+      ].map((text) => {
         if (text.includes(linkClass)) {
           const at = text.indexOf(linkClass);
           const hot = "one of the most unique gyms around.";
@@ -179,13 +182,13 @@ const ninjaClass = "Adult Ninja Fitness class";
             <ul class="b4-hl">
               {gym.highlights.map((item) => (
                 <li>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={check}></path></svg>
+                  <FactIcon name="check" />
                   <span class={item === "CPR-certified childcare" ? "strong" : undefined}>{item}</span>
                 </li>
               ))}
             </ul>
           )}
-          <a class="b4-visit" href={gym.href} target={gym.href.startsWith("http") ? "_blank" : undefined} rel={gym.href.startsWith("http") ? "nofollow noopener" : undefined}>Visit Website</a>
+          <a class="b4-visit" href={gym.href} target={gym.href.startsWith("http") ? "_blank" : undefined} rel={gym.href.startsWith("http") ? "nofollow noopener noreferrer" : undefined}>Visit Website</a>
         </div>
         {gym.side === "left" && <img src={src(gym.file)} alt={gym.alt} width={gym.w} height={gym.h} />}
       </article>
@@ -195,8 +198,8 @@ const ninjaClass = "Adult Ninja Fitness class";
 <section class="b4-close" style={`background-image:url('${pricing.src}')`}>
   <div>
     <h2>So… Which Gym’s Right for You?</h2>
-    <h4>Southwest Springfield doesn’t mess around when it comes to fitness. Whether you want to lift heavy, join a class, recover in a cold plunge, or chase your first chin-up—you’ve got options.</h4>
-    <h4>So, no matter where you are in your fitness journey, take the leap.</h4>
-    <h4>Pick your place, show up like you mean it, and get after it.</h4>
+    <p>Southwest Springfield doesn’t mess around when it comes to fitness. Whether you want to lift heavy, join a class, recover in a cold plunge, or chase your first chin-up—you’ve got options.</p>
+    <p>So, no matter where you are in your fitness journey, take the leap.</p>
+    <p>Pick your place, show up like you mean it, and get after it.</p>
   </div>
 </section>

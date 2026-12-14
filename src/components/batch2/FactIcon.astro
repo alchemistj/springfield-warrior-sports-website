@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: "arrow" | "calendar" | "clock" | "dollar" | "pin" | "phone" | "mail";
+  name: "arrow" | "calendar" | "clock" | "check" | "dollar" | "pin" | "phone" | "mail";
 }
 const { name } = Astro.props;
 
@@ -16,6 +16,10 @@ const icons = {
   clock: {
     viewBox: "0 0 512 512",
     d: "M256 0a256 256 0 1 1 0 512A256 256 0 1 1 256 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z",
+  },
+  check: {
+    viewBox: "0 0 24 24",
+    d: "M9 20.42 2.79 14.21 5.62 11.38 9 14.77 18.88 4.88 21.71 7.71 9 20.42z",
   },
   dollar: {
     viewBox: "0 0 320 512",
@@ -37,4 +41,4 @@ const icons = {
 const icon = icons[name];
 ---
 
-<svg viewBox={icon.viewBox} aria-hidden="true"><path d={icon.d} /></svg>
+<svg viewBox={icon.viewBox} aria-hidden="true"><path fill-rule={name === "clock" ? "evenodd" : "nonzero"} d={icon.d} /></svg>

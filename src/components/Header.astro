@@ -1,15 +1,14 @@
 ---
-import { quickNav, site, stickyBar, utilityNav } from "../data/site";
+import { quickNav, site, utilityNav } from "../data/site";
 import { logoImage } from "../lib/inline-image";
 
 interface Props {
   current: string;
 }
 const { current } = Astro.props;
-const logo = await logoImage("media/2023-03-SpringField-Warrior-Logo.webp", 168);
+const logo = await logoImage("media/2023-03-SpringField-Warrior-Logo.webp", 259);
 
-const linkProps = (item: { path: string; external?: boolean }) =>
-  item.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+const linkProps = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
 <header class="site-header" data-header>
@@ -17,7 +16,7 @@ const linkProps = (item: { path: string; external?: boolean }) =>
     <nav class="bar util-links" aria-label="Utility">
       {
         utilityNav.map((item) => (
-          <a href={item.path} aria-current={item.path === current ? "page" : undefined} {...linkProps(item)}>
+          <a href={item.path} aria-current={item.path === current ? "page" : undefined} {...linkProps}>
             {item.label}
           </a>
         ))
@@ -29,19 +28,12 @@ const linkProps = (item: { path: string; external?: boolean }) =>
       <a class="logo-link" href="/" aria-label="Springfield Warrior Sports, home">
         <img src={logo.uri} alt="" width={logo.width} height={logo.height} />
       </a>
-      <a class="bar-call" href={site.phone.tel}>{stickyBar.callLabel}</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu>
         <span class="sr-only">Menu</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" /></svg>
+        <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" /></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z" /></svg>
       </button>
       <nav id="site-menu" class="nav-links" data-nav aria-label="Primary">
-        {
-          utilityNav.map((item) => (
-            <a class="menu-only" href={item.path} {...linkProps(item)}>
-              {item.label}
-            </a>
-          ))
-        }
         {
           quickNav.map((item) => (
             <a href={item.path} aria-current={item.path === current ? "page" : undefined}>
@@ -49,10 +41,16 @@ const linkProps = (item: { path: string; external?: boolean }) =>
             </a>
           ))
         }
-        <a class="nav-phone" href={site.phone.tel}>
-          <span class="digits">{site.phone.display}</span>
-          <span class="label">{stickyBar.callLabel}</span>
-        </a>
+        {/* FF Council, 10 Dec 2026: live's menu has Competitions; phones only, desktop header unchanged. */}
+        <a class="menu-only" href="/competitions/" aria-current={current === "/competitions/" ? "page" : undefined}>Competitions</a>
+        {
+          utilityNav.map((item) => (
+            <a class="menu-only" href={item.path} {...linkProps}>
+              {item.label}
+            </a>
+          ))
+        }
+        <a class="nav-phone" href={site.phone.tel}>{site.phone.display}</a>
       </nav>
     </div>
   </div>
@@ -64,15 +62,19 @@ const linkProps = (item: { path: string; external?: boolean }) =>
   if (header && button) {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (motion) header.classList.add("no-motion");
-    button.addEventListener("click", () => {
-      const open = header.classList.toggle("is-open");
+    const label = button.querySelector(".sr-only");
+    const setOpen = (open: boolean) => {
+      header.classList.toggle("is-open", open);
       button.setAttribute("aria-expanded", open ? "true" : "false");
+      if (label) label.textContent = open ? "Close" : "Menu";
       if (open) header.classList.remove("is-hidden");
+    };
+    button.addEventListener("click", () => {
+      setOpen(!header.classList.contains("is-open"));
     });
     header.querySelectorAll("nav a").forEach((link) => {
       link.addEventListener("click", () => {
-        header.classList.remove("is-open");
-        button.setAttribute("aria-expanded", "false");
+        setOpen(false);
       });
     });
     let last = window.scrollY;
@@ -143,57 +145,60 @@ const linkProps = (item: { path: string; external?: boolean }) =>
     position: relative;
     z-index: 1;
     box-sizing: border-box;
-    width: min(var(--content-max), calc(100% - var(--content-pad) * 2));
+    width: min(1180px, calc(100% - 32px));
     margin: 0 auto;
+  }
+  .util-bar {
+    display: none;
   }
   .util-links {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 22px;
-    min-height: 46px;
+    justify-content: center;
+    gap: 25px;
+    height: 48px;
+    min-height: 48px;
     padding: 0;
   }
   .util-links a {
     display: flex;
     align-items: center;
-    min-height: 48px;
+    height: 28px;
+    min-height: 28px;
     color: #fff;
     font-family: Heebo, "Arial Narrow", sans-serif;
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 1px;
+    line-height: 28px;
     text-decoration: none;
     text-transform: uppercase;
+    white-space: nowrap;
   }
   .main-inner {
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 76px;
+    min-height: 72px;
   }
   .logo-link { display: flex; flex: 0 0 auto; line-height: 0; }
-  .logo-link img { width: 148px; height: auto; max-width: 100%; }
-  .bar-call,
+  .logo-link img { width: 203px; height: auto; max-width: 100%; }
   .nav-phone {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    justify-content: center;
     min-height: 48px;
-    padding: 0 14px;
-    border-radius: 999px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #fff;
     font-family: Heebo, "Arial Narrow", sans-serif;
-    font-size: 14px;
-    font-weight: 800;
+    font-size: 16px;
+    font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
   }
-  .bar-call {
-    margin-left: auto;
-    background: var(--color-ws-red);
-    color: #fff;
-  }
   .menu-btn {
+    margin-left: auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -205,6 +210,9 @@ const linkProps = (item: { path: string; external?: boolean }) =>
     color: #fff;
   }
   .menu-btn svg { width: 22px; height: 22px; fill: #fff; }
+  .menu-btn .icon-close { display: none; }
+  .site-header.is-open .menu-btn .icon-menu { display: none; }
+  .site-header.is-open .menu-btn .icon-close { display: block; }
   .nav-links {
     display: none;
     position: absolute;
@@ -218,6 +226,17 @@ const linkProps = (item: { path: string; external?: boolean }) =>
     background: #285276;
   }
   .site-header.is-open .nav-links { display: flex; }
+  @media (max-width: 1023px) {
+    .site-header.is-open .nav-links {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 24px 24px;
+    }
+  }
   .nav-links a {
     display: flex;
     align-items: center;
@@ -229,7 +248,6 @@ const linkProps = (item: { path: string; external?: boolean }) =>
     text-decoration: none;
   }
   .nav-phone { background: transparent; color: #fff; padding: 0; border-radius: 0; justify-content: flex-start; }
-  .nav-phone .digits { display: none; }
   .nav-links a[aria-current="page"],
   .util-links a[aria-current="page"] {
     text-decoration: underline;
@@ -248,8 +266,9 @@ const linkProps = (item: { path: string; external?: boolean }) =>
   }
 
   @media (min-width: 1024px) {
+    .util-bar { display: block; flex: 0 0 38px; height: 38px; }
+    .util-links { justify-content: flex-end; height: 38px; min-height: 38px; }
     .main-inner { min-height: 84px; gap: 8px; }
-    .bar-call { display: none; }
     .menu-btn { display: none; }
     .nav-links {
       display: flex;
@@ -262,7 +281,7 @@ const linkProps = (item: { path: string; external?: boolean }) =>
       padding: 0;
       background: transparent;
     }
-    .logo-link img { width: 128px; }
+    .logo-link img { width: 203px; }
     .nav-links a.menu-only { display: none; }
     .nav-links a {
       min-height: 48px;
@@ -284,8 +303,6 @@ const linkProps = (item: { path: string; external?: boolean }) =>
       letter-spacing: 0;
       text-transform: none;
     }
-    .nav-phone .digits { display: inline; }
-    .nav-phone .label { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .site-header { transition: none; }
