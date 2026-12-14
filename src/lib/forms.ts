@@ -4,7 +4,6 @@
 import { attributionSnapshotForLead } from "./attribution/storage";
 import { buildFormsLeadAttribution, type FormsLeadAttribution } from "./leads/formsAttribution";
 import { pathOnly } from "./measurement/contract";
-import { collectLeadFormSuccess } from "./measurement/collect";
 
 export const LEAD_URL = "https://forms.fluidframemarketing.com/api/lead";
 export const PREVIEW_RELAY_URL = "/api/preview-forms-lead/";
@@ -88,11 +87,17 @@ function journeyCookie(ctx: LeadContext): string {
 
 function recordAcceptedLead(formKey: string, id: string, pageUrl: string): void {
   if (typeof window === "undefined") return;
-  void collectLeadFormSuccess({
-    submissionId: id,
-    formSource: formKey,
-    currentPath: pathOnly(pageUrl) || "/",
-  }).catch(() => undefined);
+  // Loaded only here, so a blocker that stops the measurement chunk (collect.*.js) can never stop
+  // the form script itself and leave the Submit button disabled (Dec 14 2026).
+  import("./measurement/collect")
+    .then((m) =>
+      m.collectLeadFormSuccess({
+        submissionId: id,
+        formSource: formKey,
+        currentPath: pathOnly(pageUrl) || "/",
+      }),
+    )
+    .catch(() => undefined);
 }
 
 const clip = (value: string, max: number) => value.trim().slice(0, max);
