@@ -1,0 +1,54 @@
+---
+import FactIcon from "../batch2/FactIcon.astro";
+import climbBg from "../../assets/media/2024-02-rock-climbing.webp";
+import bookBg from "../../assets/media/2023-03-book-now-bg.jpg";
+import { site } from "../../data/site";
+
+const climb = typeof climbBg === "string" ? climbBg : climbBg.src;
+const book = typeof bookBg === "string" ? bookBg : bookBg.src;
+const trial = "https://checkout.square.site/merchant/MLXTPBS97BGYV/checkout/B2M6XBNLKD4ZKFEUAPK4HWCQ";
+---
+
+<section class="b3 hs-intro">
+  <div class="b3-wrap b3-prose">
+    <p>Looking for fun ways to help your homeschooled kids nab their PE credit? Or, to just have some fitness and play time with other like-minded families?!</p>
+    <p>Springfield Warrior Sports has you covered!</p>
+    <p>We offer opportunities for homeschoolers to stay active, fulfill their PE credit requirements, and most of all, have fun. Kids get to connect with peers, challenge themselves to improve their athletic performance, and gain new experiences.</p>
+    <p>Our homeschool programs in Springfield, MO provide sports opportunities your homeschooler will love. Keep reading for all the details!</p>
+  </div>
+</section>
+
+<section class="b3 b3-navyband hs-fun">
+  <div class="b3-wrap">
+    <h2>Fun Homeschool Sports for Kids in Springfield, MO</h2>
+    <article class="hs-card">
+      <div class="photo" style={`background-image: url('${climb}')`}></div>
+      <div class="copy">
+        <h3>Homeschool Classes Springfield, MO</h3>
+        <h3 class="light"><span class="range">(Ages 7–15)</span></h3>
+        <div class="hs-blurb">
+          <p>The Springfield Warrior Sports Junior Warrior Classes are the perfect way to get your homeschoolers active and embracing a healthy lifestyle.</p>
+          <p>Classes incorporate cardio, strength, balance, and agility training while teaching safe and productive ways to conquer the different obstacles in the gym.</p>
+          <p>Kids progress through program Levels <span class="range">1-9</span> as they accomplish the skills required in each level.</p>
+<p>This is a great way to challenge your kids and encourage your children to stay active!</p>
+        </div>
+        <ul class="hs-facts">
+          <li><FactIcon name="arrow" /><span>Availability: Tuesdays and Thursdays</span></li>
+          <li><FactIcon name="clock" /><span>Hours: <span class="range">3–4pm</span></span></li>
+          <li><FactIcon name="arrow" /><span>Cost: One class per week, $85 monthly. Two classes per week, $110 monthly.</span></li>
+        </ul>
+        <a class="b3-btn w800" href={trial} target="_blank" rel="noopener noreferrer">Try your first class for just $5!</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="b3 b3-band hs-book" style={`background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('${book}'); background-position: 35% 50%`}>
+  <div class="b3-wrap">
+    <h2>Come Join the Fun!</h2>
+    <p>Homeschoolers have the unique opportunity to enjoy exciting activities at Springfield Warrior Sports.</p>
+    <p>With time specifically dedicated to helping homeschoolers excel in their athletic goals, embrace an active lifestyle, and connect with other kids their age, this is a chance for homeschool kids to experience the most fun school year ever.</p>
+    <p>Call <a class="plain" href={site.phone.tel}>{site.phone.display}</a> for more information, or book a trial class for only $5.</p>
+    <a class="b3-btn" href={trial} target="_blank" rel="noopener noreferrer">Book a $5 Trial Class</a>
+  </div>
+</section>
