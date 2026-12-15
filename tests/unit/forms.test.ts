@@ -3,7 +3,9 @@ import {
   LEAD_URL,
   PRODUCTION_HOST,
   SITE_KEY,
+  PHONE_ERROR,
   SubmissionAttempt,
+  isCallablePhone,
   buildBody,
   classifyResponse,
   fireConversion,
@@ -158,5 +160,26 @@ describe("responses and retries", () => {
     expect(bodies[0]?.clientSubmissionId).toBeTruthy();
     expect(bodies[0]?.clientSubmissionId).toBe(bodies[1]?.clientSubmissionId);
     expect(calls[0]?.[0]).toBe(LEAD_URL);
+  });
+});
+
+describe("phone check (Josh, Dec 15 2026)", () => {
+  it("accepts any format of a 10-digit or 1+10-digit number", () => {
+    for (const phone of ["(417) 862-2200", "417.862.2200", "4178622200", "+1 417 862 2200", "1-417-862-2200"]) {
+      expect(isCallablePhone(phone), phone).toBe(true);
+    }
+  });
+  it("rejects words and wrong lengths", () => {
+    for (const phone of ["florian", "862-2200", "41786222", "24178622200", "417 862 2200 99"]) {
+      expect(isCallablePhone(phone), phone).toBe(false);
+    }
+    expect(PHONE_ERROR).toBe("Enter a phone number we can call.");
+  });
+  it("the main contact form asks for a required phone, and the waitlists stay email-only", () => {
+    const contact = events.find((e) => e.id === "contact");
+    expect(contact?.fields.find((f) => f.kind === "phone")).toMatchObject({ name: "phone", required: true });
+    for (const e of events.filter((e) => e.formKey === "event-waitlist")) {
+      expect(e.fields.some((f) => f.kind === "phone"), e.id).toBe(false);
+    }
   });
 });

@@ -292,6 +292,12 @@
         "required": true
       },
       {
+        "kind": "phone",
+        "name": "phone",
+        "label": "Phone",
+        "required": true
+      },
+      {
         "kind": "text",
         "name": "subject",
         "label": "Subject",
