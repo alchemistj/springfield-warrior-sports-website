@@ -226,7 +226,7 @@ function isMessage(field: FormField): boolean {
 </form>
 
 <script>
-  import { PHONE_ERROR, SubmissionAttempt, hasContactMethod, isCallablePhone, resolveEndpoint, submitLead, type ChildRow, type ExtraField, type FieldValues } from "../lib/forms";
+  import { SubmissionAttempt, hasContactMethod, resolveEndpoint, submitLead, type ChildRow, type ExtraField, type FieldValues } from "../lib/forms";
   import { site } from "../data/site";
 
   const phone = site.phone;
@@ -330,10 +330,6 @@ function isMessage(field: FormField): boolean {
         extras: extras(),
         children: children(),
       };
-      for (const input of form.querySelectorAll<HTMLInputElement>("input[data-role='phone']")) {
-        const typed = input.value.trim();
-        input.setCustomValidity(typed && !isCallablePhone(typed) ? PHONE_ERROR : "");
-      }
       const missingChoice = [...form.querySelectorAll<HTMLElement>("[data-required='true']")].some((group) => !group.querySelector("input:checked"));
       if (missingChoice || !form.checkValidity()) {
         form.reportValidity();

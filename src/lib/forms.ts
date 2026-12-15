@@ -157,14 +157,6 @@ export function buildBody(
   };
 }
 
-export const PHONE_ERROR = "Enter a phone number we can call.";
-
-/** A callable US phone number: any format, 10 digits, or 11 starting with 1 (Josh, Dec 15 2026). */
-export function isCallablePhone(value: string): boolean {
-  const digits = value.replace(/\D/g, "");
-  return digits.length === 10 || (digits.length === 11 && digits.startsWith("1"));
-}
-
 export function hasContactMethod(values: Pick<FieldValues, "email" | "phone">): boolean {
   return values.email.trim() !== "" || values.phone.trim() !== "";
 }
