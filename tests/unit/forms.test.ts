@@ -160,3 +160,13 @@ describe("responses and retries", () => {
     expect(calls[0]?.[0]).toBe(LEAD_URL);
   });
 });
+
+describe("contact phone box (Josh, Dec 15 2026)", () => {
+  it("the main contact form asks for a required phone, and the waitlists stay email-only", () => {
+    const contact = events.find((e) => e.id === "contact");
+    expect(contact?.fields.find((f) => f.kind === "phone")).toMatchObject({ name: "phone", required: true });
+    for (const e of events.filter((e) => e.formKey === "event-waitlist")) {
+      expect(e.fields.some((f) => f.kind === "phone"), e.id).toBe(false);
+    }
+  });
+});
