@@ -57,6 +57,10 @@ describe("built site", () => {
         .filter((sentence) => !/^For ages 6-15 years old\.$/i.test(sentence))
         .filter((sentence) => !/Check the links below for scheduled competitions/i.test(sentence))
         .filter((sentence) => !/click here to book a trial class for only \$ 5/i.test(sentence))
+        // PR 24 (Dec 16 2026): birthday prices follow the current live page and Jonny's $60 deposit, not the old snapshot.
+        .filter((sentence) => !/\$179 for the first 11 kids|\$40 deposit is required|The rest of the \$179|collect the \$179 fee/i.test(sentence))
+        // Josh, 17 Dec 2026 (owner questions): gym name on the laser tag page, two typos, "their community room", Elle's bio.
+        .filter((sentence) => !/Warrior Ninja Sports gym|Warrior Sports Ninja Gym|one Obstacle at at Time|this communities engagement|your community room|for the past four months/i.test(sentence))
         // Round 4: the booking steps keep their words and take their numbers from the list.
         .map((sentence) => sentence.replace(/ \d+\.$/, ""))
         .filter((sentence) => !text.includes(sentence))
